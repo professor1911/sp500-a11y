@@ -5,9 +5,10 @@ import pandas as pd
 import pytest
 
 import flatten
-from flatten import classify_error, finish_times, is_cross_domain, suspect_blocked_reason
+from flatten import blocked_type, classify_error, is_cross_domain, suspect_blocked_reason
 from market import one_year_return
-from scan import make_batches, robots_decision
+from quality import add_market, missingness, outcome
+from scan import check_retry_day, page_slug, retry_eligible, robots_decision, scan_order
 from universe import parse_constituents
 from websites import build_table, normalise_home, yf_symbol
 
@@ -77,12 +78,21 @@ def test_robots_decision():
     assert robots_decision(None, None, "https://x.com/")[0] == "unreachable"
 
 
-def test_make_batches_is_deterministic_and_complete():
+def test_scan_order_is_deterministic_and_complete():
     urls = [f"https://s{i}.com/" for i in range(250)]
-    a, b = make_batches(urls, "2026-12", 100), make_batches(list(reversed(urls)), "2026-12", 100)
-    assert a == b
-    assert [len(x) for x in a] == [100, 100, 50]
-    assert sorted(sum(a, [])) == sorted(urls)
+    a, b = scan_order(urls, "2026-12"), scan_order(list(reversed(urls)), "2026-12")
+    assert a == b and sorted(a) == sorted(urls) and a != sorted(urls)
+
+
+def test_page_slug_and_retry_rules():
+    assert page_slug("https://www.Apple.com/") == "www.apple.com"
+    assert retry_eligible("failed") and not retry_eligible("scanned") and not retry_eligible("skipped")
+
+
+def test_retry_must_be_a_later_day():
+    with pytest.raises(SystemExit):
+        check_retry_day("2026-12-10T09:00:00+00:00", "2026-12-10")
+    check_retry_day("2026-12-10T09:00:00+00:00", "2026-12-11")
 
 
 # ---------- flatten ----------
@@ -119,15 +129,20 @@ def test_cross_domain():
     assert not is_cross_domain("https://a.com/", "")
 
 
-def test_finish_times_maps_path_label_to_remaining_url():
-    urls = ["https://a.com/", "https://b.com/", "https://c.com/"]
-    log = [
-        {"t": "T0", "line": "Scanning 3 pages…"},
-        {"t": "T1", "line": "  ✓ /  no issues found"},
-        {"t": "T2", "line": "  ✗ https://a.com/  4 issues: 1 serious, 3 moderate"},
-        {"t": "T3", "line": "  ! https://c.com/  failed: Could not load"},
-    ]
-    assert finish_times(urls, log) == {"https://a.com/": "T2", "https://c.com/": "T3", "https://b.com/": "T1"}
+@pytest.mark.parametrize(
+    ("status", "detail", "suspect", "expected"),
+    [
+        ("failed", "HTTP_403", "", "http_403"),
+        ("failed", "HTTP_429", "", "http_429"),
+        ("failed", "TIMEOUT", "", "none"),
+        ("scanned", "", "title:just a moment", "challenge_page"),
+        ("scanned", "", "body:access denied", "challenge_page"),
+        ("scanned", "", "few_elements:12", "none"),
+        ("scanned", "", "", "none"),
+    ],
+)
+def test_blocked_type(status, detail, suspect, expected):
+    assert blocked_type(status, detail, suspect) == expected
 
 
 def _page(url, status, total=0, **extra):
@@ -140,9 +155,15 @@ def _page(url, status, total=0, **extra):
     return page
 
 
-def _report(pages):
-    return {"scannedAt": "2026-12-10T10:00:00.000Z", "tool": {"version": "0.2.0", "axeVersion": "4.14.1"},
-            "config": {"tags": ["wcag2a", "wcag2aa"]}, "pages": pages}
+def _report(page, at="2026-12-10T10:00:00.000Z"):
+    return {"scannedAt": at, "durationMs": 1500, "tool": {"version": "0.2.0", "axeVersion": "4.14.1"},
+            "config": {"tags": ["wcag2a", "wcag2aa"]}, "pages": [page]}
+
+
+def _probe(url, title="Home", elements=400):
+    return {"meta": {"chromiumVersion": "159.0"}, "pages": [
+        {"url": url, "status": "ok", "title": title, "bodyTextHead": "", "bodyTextLength": 5000,
+         "elementCount": elements, "consent": []}]}
 
 
 def _write_gz(path, obj):
@@ -150,74 +171,123 @@ def _write_gz(path, obj):
         json.dump(obj, f)
 
 
-def test_build_snapshot_joins_every_ticker(tmp_path, monkeypatch):
-    """End-to-end join on a fake snapshot: share classes, retry, redirect, robots skip, missing site."""
+@pytest.fixture
+def fake_snapshot(tmp_path, monkeypatch):
+    """Share classes, a next-day retry that recovers, one that stays blocked, a challenge page,
+    a cross-domain redirect, a robots skip and a missing website."""
     monkeypatch.setattr(flatten, "DATA", tmp_path)
     label, date = "2026-12", "2026-12-10"
-    scan_dir, raw_dir = tmp_path / "scan" / label, tmp_path / "raw" / label
-    (scan_dir / "batches").mkdir(parents=True)
-    raw_dir.mkdir(parents=True)
-    (tmp_path / "universe").mkdir()
+    scan_dir = tmp_path / "scan" / label
+    a1, a2 = tmp_path / "raw" / label / "attempt-1", tmp_path / "raw" / label / "attempt-2"
+    for d in (scan_dir, a1, a2, tmp_path / "universe"):
+        d.mkdir(parents=True)
+    tickers = ["GOOG", "GOOGL", "AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]
+    cids = ["cik-1", "cik-1", "cik-2", "cik-3", "cik-4", "cik-5", "cik-6", "cik-7"]
+    urls = ["https://abc.xyz/", "https://abc.xyz/", "https://aaa.com/", "https://bbb.com/", "https://ccc.com/",
+            "", "https://eee.com/", "https://fff.com/"]
+    pd.DataFrame({"ticker": tickers, "company": tickers, "gics_sector": ["CS"] * 8, "gics_sub_industry": ["x"] * 8,
+                  "company_id": cids}).to_csv(tmp_path / "universe" / f"{date}.csv", index=False)
+    pd.DataFrame({"ticker": tickers, "company_id": cids, "url": urls}).to_csv(scan_dir / "targets.csv", index=False)
+    allowed = ["https://abc.xyz/", "https://aaa.com/", "https://bbb.com/", "https://eee.com/", "https://fff.com/"]
+    pd.DataFrame({"url": allowed + ["https://ccc.com/"],
+                  "robots_status": ["allowed"] * 5 + ["disallowed"], "robots_detail": [""] * 6}
+                 ).to_csv(scan_dir / "robots.csv", index=False)
 
-    pd.DataFrame({
-        "ticker": ["GOOG", "GOOGL", "AAA", "BBB", "CCC", "DDD"],
-        "company": ["Alpha C", "Alpha A", "Aaa", "Bbb", "Ccc", "Ddd"],
-        "gics_sector": ["CS", "CS", "IT", "IT", "EN", "EN"],
-        "gics_sub_industry": ["x"] * 6,
-        "company_id": ["cik-1", "cik-1", "cik-2", "cik-3", "cik-4", "cik-5"],
-    }).to_csv(tmp_path / "universe" / f"{date}.csv", index=False)
-    pd.DataFrame({
-        "ticker": ["GOOG", "GOOGL", "AAA", "BBB", "CCC", "DDD"],
-        "company_id": ["cik-1", "cik-1", "cik-2", "cik-3", "cik-4", "cik-5"],
-        "url": ["https://abc.xyz/", "https://abc.xyz/", "https://aaa.com/", "https://bbb.com/",
-                "https://ccc.com/", ""],
-    }).to_csv(scan_dir / "targets.csv", index=False)
-    pd.DataFrame({
-        "url": ["https://abc.xyz/", "https://aaa.com/", "https://bbb.com/", "https://ccc.com/"],
-        "robots_status": ["allowed", "allowed", "allowed", "disallowed"],
-        "robots_detail": ["", "", "", "rules disallow"],
-    }).to_csv(scan_dir / "robots.csv", index=False)
+    _write_gz(a1 / "abc.xyz.json.gz", _report(_page("https://abc.xyz/", "scanned", 3)))
+    _write_gz(a1 / "probe-abc.xyz.json.gz", _probe("https://abc.xyz/"))
+    _write_gz(a1 / "aaa.com.json.gz", _report(_page("https://aaa.com/", "scanned", 0, finalUrl="https://www.other.com/")))
+    _write_gz(a1 / "probe-aaa.com.json.gz", _probe("https://aaa.com/", title="Just a moment...", elements=12))
+    _write_gz(a1 / "bbb.com.json.gz", _report(_page("https://bbb.com/", "failed",
+              error={"code": "NAVIGATION_FAILED", "message": "Could not load: HTTP 429"})))
+    _write_gz(a1 / "eee.com.json.gz", _report(_page("https://eee.com/", "failed",
+              error={"code": "NAVIGATION_FAILED", "message": "Could not load: HTTP 403 Forbidden"})))
+    _write_gz(a1 / "fff.com.json.gz", _report(_page("https://fff.com/", "scanned", 1)))
+    _write_gz(a1 / "probe-fff.com.json.gz", _probe("https://fff.com/"))
+    _write_gz(a2 / "bbb.com.json.gz", _report(_page("https://bbb.com/", "scanned", 7), at="2026-12-11T10:00:00.000Z"))
+    _write_gz(a2 / "probe-bbb.com.json.gz", _probe("https://bbb.com/"))
+    _write_gz(a2 / "eee.com.json.gz", _report(_page("https://eee.com/", "failed",
+              error={"code": "NAVIGATION_FAILED", "message": "Could not load: HTTP 403"}), at="2026-12-11T10:00:00.000Z"))
 
-    (scan_dir / "batches" / "batch-001.txt").write_text("https://abc.xyz/\nhttps://aaa.com/\nhttps://bbb.com/\n")
-    (scan_dir / "batches" / "retry-001.txt").write_text("https://bbb.com/\n")
-    _write_gz(raw_dir / "batch-001.json.gz", _report([
-        _page("https://abc.xyz/", "scanned", 3),
-        _page("https://aaa.com/", "scanned", 0, finalUrl="https://www.other.com/"),
-        _page("https://bbb.com/", "failed", error={"code": "NAVIGATION_FAILED", "message": "HTTP 503"}),
-    ]))
-    _write_gz(raw_dir / "retry-001.json.gz", _report([
-        _page("https://bbb.com/", "failed", error={"code": "NAVIGATION_FAILED", "message": "Timeout 45000ms exceeded"}),
-    ]))
-    _write_gz(raw_dir / "probe-batch-001.json.gz", {"meta": {"chromiumVersion": "150.0"}, "pages": [
-        {"url": "https://abc.xyz/", "status": "ok", "title": "Alphabet", "bodyTextHead": "", "bodyTextLength": 5000,
-         "elementCount": 400, "consent": []},
-        {"url": "https://aaa.com/", "status": "ok", "title": "Just a moment...", "bodyTextHead": "",
-         "bodyTextLength": 40, "elementCount": 12, "consent": []},
-    ]})
-    (scan_dir / "run.json").write_text(json.dumps({
-        "batches": ["batch-001"], "retry_batches": ["retry-001"], "user_agent": "a11ymend/0.2.0",
-        "tools": {"playwright": "1.65.2", "node": "v22"},
-    }))
+    pd.DataFrame({"order": range(1, 6), "url": allowed}).to_csv(scan_dir / "attempt-1-pages.csv", index=False)
+    pd.DataFrame({"order": [1, 2], "url": ["https://bbb.com/", "https://eee.com/"]}).to_csv(
+        scan_dir / "attempt-2-pages.csv", index=False)
+    (scan_dir / "attempt-2-urls.txt").write_text("https://bbb.com/\nhttps://eee.com/\n")
+    meta = {"finished_at": "x", "user_agent": "a11ymend/0.2.0", "tools": {"playwright": "1.65.2", "node": "v22"}}
+    (scan_dir / "attempt-1.json").write_text(json.dumps(meta))
+    (scan_dir / "attempt-2.json").write_text(json.dumps(meta))
+    return label, date, scan_dir
 
-    df = flatten.build_snapshot(label, date).set_index("ticker")
-    assert len(df) == 6
+
+def test_build_joins_every_ticker_and_keeps_both_attempts(fake_snapshot):
+    label, date, _ = fake_snapshot
+    snap, attempts = flatten.build(label, date)
+    df = snap.set_index("ticker")
+    assert len(df) == 8
     assert df.loc["GOOG", "status"] == df.loc["GOOGL", "status"] == "scanned"
     assert df.loc["GOOG", "total_issues"] == 3 and df.loc["GOOG", "rule_color-contrast"] == 3
     assert bool(df.loc["GOOG", "primary_ticker"]) and not bool(df.loc["GOOGL", "primary_ticker"])
     assert bool(df.loc["GOOGL", "share_class_duplicate"]) and bool(df.loc["GOOGL", "duplicate_url"])
-    assert df.loc["AAA", "status"] == "suspect_blocked" and bool(df.loc["AAA", "cross_domain_redirect"])
-    assert pd.isna(df.loc["AAA", "total_issues"])  # suspect pages carry no counts
-    assert df.loc["BBB", "status"] == "failed" and df.loc["BBB", "attempts"] == 2
-    assert df.loc["BBB", "error_detail"] == "TIMEOUT"
-    assert (df.loc["CCC", "status"], df.loc["CCC", "status_code"]) == ("skipped", "ROBOTS_DISALLOWED")
+    # challenge page: suspect, counts blank, cross-domain flagged
+    assert (df.loc["AAA", "status"], df.loc["AAA", "blocked_type"]) == ("suspect_blocked", "challenge_page")
+    assert pd.isna(df.loc["AAA", "total_issues"]) and bool(df.loc["AAA", "cross_domain_redirect"])
+    # 429 on day 1, scanned on day 2
+    assert (df.loc["BBB", "status"], df.loc["BBB", "blocked_type"], df.loc["BBB", "attempt_count"]) == ("scanned", "none", 2)
+    assert (df.loc["BBB", "attempt1_status"], df.loc["BBB", "attempt1_blocked_type"]) == ("failed", "http_429")
+    assert df.loc["BBB", "total_issues"] == 7 and df.loc["BBB", "scan_started_at"] == "2026-12-11T10:00:00Z"
+    # 403 on both days
+    assert (df.loc["EEE", "status"], df.loc["EEE", "blocked_type"], df.loc["EEE", "attempt_count"]) == ("failed", "http_403", 2)
+    assert (df.loc["CCC", "status"], df.loc["CCC", "status_code"], df.loc["CCC", "attempt_count"]) == ("skipped", "ROBOTS_DISALLOWED", 0)
     assert (df.loc["DDD", "status"], df.loc["DDD", "status_code"]) == ("skipped", "NO_WEBSITE")
+    assert df.loc["FFF", "attempt_count"] == 1 and df.loc["FFF", "attempt1_blocked_type"] == "none"
+    # long file: one row per ticker and attempt (share classes both present)
+    assert len(attempts) == 2 + 1 + 2 + 2 + 1  # GOOG, GOOGL, AAA, BBB x2, EEE x2, FFF
+    assert list(attempts.loc[attempts["ticker"] == "BBB", "attempt"]) == [1, 2]
 
 
-def test_final_attempts_rejects_missing_page():
-    pages = pd.DataFrame({"url": ["https://a.com/"], "batch": ["batch-001"], "attempt": [1]})
+def test_build_refuses_without_next_day_retry(fake_snapshot):
+    label, date, scan_dir = fake_snapshot
+    (scan_dir / "attempt-2.json").unlink()
+    with pytest.raises(SystemExit):
+        flatten.build(label, date)
+
+
+def test_build_rejects_ledger_that_misses_a_page(fake_snapshot):
+    label, date, scan_dir = fake_snapshot
+    pd.DataFrame({"order": [1], "url": ["https://abc.xyz/"]}).to_csv(scan_dir / "attempt-1-pages.csv", index=False)
     with pytest.raises(ValueError):
-        flatten.final_attempts(pages, {"batch-001": ["https://a.com/", "https://b.com/"]})
+        flatten.build(label, date)
 
+
+# ---------- quality ----------
+
+
+def test_outcome():
+    assert outcome("scanned", "none") == "scanned"
+    assert outcome("failed", "http_403") == "blocked"
+    assert outcome("suspect_blocked", "challenge_page") == "blocked"
+    assert outcome("failed", "none") == "other not measured"
+    assert outcome("skipped", "none") == "other not measured"
+
+
+def test_market_quintiles_and_missingness():
+    n = 10
+    df = pd.DataFrame({
+        "ticker": [f"T{i}" for i in range(n)] + ["T9B"],
+        "company_id": [f"c{i}" for i in range(n)] + ["c9"],
+        "primary_ticker": [True] * n + [False],
+        "gics_sector": ["A"] * 5 + ["B"] * 6,
+        "status": ["scanned"] * 7 + ["failed"] * 3 + ["failed"],
+    })
+    market = pd.DataFrame({"ticker": df["ticker"], "market_cap": [1e9 * (i + 1) for i in range(n)] + [1e10],
+                           "return_1y": [0.1] * (n + 1)})
+    out = add_market(df, market)
+    assert out.set_index("ticker").loc["T0", "cap_quintile"] == 1
+    assert out.set_index("ticker").loc["T9", "cap_quintile"] == 5
+    assert out.set_index("ticker").loc["T9B", "cap_quintile"] == 5  # share class gets its company's quintile
+    out["outcome"] = ["scanned"] * 7 + ["blocked"] * 4
+    t = missingness(out[out["primary_ticker"]])
+    assert list(t.index) == ["scanned", "blocked"]
+    assert t.loc["blocked", "companies"] == 3 and t.loc["blocked", "share in top cap quintile"] == "67%"
 
 # ---------- market ----------
 
@@ -232,7 +302,3 @@ def test_one_year_return():
     assert ret == pytest.approx(close.iloc[-1] / close.loc["2025-12-10"] - 1)
     assert one_year_return(close[close.index > "2026-06-01"], dt.date(2026, 12, 10))[0] is None
 
-
-def test_finish_times_ignores_ansi_colours():
-    log = [{"t": "T1", "line": "  \x1b[31m!\x1b[39m https://a.com/  \x1b[31mfailed: x\x1b[39m"}]
-    assert finish_times(["https://a.com/"], log) == {"https://a.com/": "T1"}
