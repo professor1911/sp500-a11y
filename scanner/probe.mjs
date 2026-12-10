@@ -3,11 +3,17 @@
 // (User-Agent, viewport, headless Chromium from the same locked Playwright).
 //
 // Usage: node probe.mjs <urls.txt> <out.json> [--concurrency 4] [--timeout 45000]
+//          [--delay-min 0 --delay-max 0] [--jsonl]
 // Writes one record per URL: timing, HTTP status, final URL, title, element
-// count, body text length, the first 600 characters of body text, and which
-// known consent-banner selectors are present/visible. No HTML is stored.
+// count, body text length, the first 600 characters of body text, which known
+// consent-banner selectors are present/visible, and consent dialogs found by
+// structure and text (see consentDialogs below) with the share of the first
+// screen they cover. No HTML is stored.
+// --delay-*: random pause in ms after each page, per lane (pacing for long runs).
+// --jsonl:   append each record to <out.json> as one JSON line as soon as it is
+//            done, and skip URLs already in the file (resumable).
 
-import { readFile, writeFile, rename } from "node:fs/promises";
+import { readFile, writeFile, rename, appendFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { USER_AGENT, DEFAULT_VIEWPORT, VERSION } from "@a11ymend/core";
 
@@ -43,6 +49,10 @@ if (!listPath || !outPath) {
 }
 const concurrency = arg("--concurrency", 4);
 const timeout = arg("--timeout", 45000);
+const delayMin = arg("--delay-min", 0);
+const delayMax = arg("--delay-max", delayMin);
+const jsonl = process.argv.includes("--jsonl");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const urls = (await readFile(listPath, "utf8"))
   .split(/\r?\n/)
   .map((l) => l.replace(/(^|\s)#.*$/, "").trim())
@@ -79,7 +89,70 @@ async function probe(url) {
         }
         if (el) consent.push({ selector: sel, visible: el.checkVisibility ? el.checkVisibility() : true });
       }
+      // ---- consent dialogs: structure + text, including open shadow roots ----
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const TEXT = /cookie|consent/i;
+      const all = [];
+      const walk = (root) => {
+        for (const el of root.querySelectorAll("*")) {
+          all.push(el);
+          if (el.shadowRoot) walk(el.shadowRoot);
+        }
+      };
+      walk(document);
+      const visible = (el) => {
+        if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      };
+      const textOf = (el) => (el.innerText || el.textContent || "") + (el.shadowRoot ? el.shadowRoot.textContent || "" : "");
+      const isLayer = (el) => {
+        const pos = getComputedStyle(el).position;
+        return pos === "fixed" || pos === "sticky";
+      };
+      const structural = (el) =>
+        el.getAttribute("role") === "dialog" || el.getAttribute("role") === "alertdialog" ||
+        el.getAttribute("aria-modal") === "true" || (el.tagName === "DIALOG" && el.open);
+      const dialogs = all.filter((el) => (structural(el) || isLayer(el)) && visible(el) && TEXT.test(textOf(el).slice(0, 5000)));
+      // keep outermost matches only
+      const outer = dialogs.filter((el) => !dialogs.some((o) => o !== el && o.contains(el)));
+      const fullScreenLayers = all.filter((el) => {
+        if (!isLayer(el) || !visible(el)) return false;
+        const r = el.getBoundingClientRect();
+        const w = Math.min(r.right, vw) - Math.max(r.left, 0), h = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+        return w > 0 && h > 0 && (w * h) / (vw * vh) >= 0.9 && !TEXT.test(textOf(el).slice(0, 200)) ? true : false;
+      });
+      const inside = (node, set) => {
+        for (let n = node; n; n = n.parentNode || n.host) if (set.includes(n)) return true;
+        return false;
+      };
+      let covered = 0, points = 0;
+      for (let gx = 0; gx < 8; gx++) {
+        for (let gy = 0; gy < 5; gy++) {
+          points++;
+          let top = document.elementFromPoint((gx + 0.5) * (vw / 8), (gy + 0.5) * (vh / 5));
+          while (top && top.shadowRoot) {
+            const deeper = top.shadowRoot.elementFromPoint((gx + 0.5) * (vw / 8), (gy + 0.5) * (vh / 5));
+            if (!deeper || deeper === top) break;
+            top = deeper;
+          }
+          if (!top) continue;
+          // a point counts when the topmost element is the consent dialog, or a full-screen
+          // backdrop layer shown together with a consent dialog
+          if (inside(top, outer) || (outer.length && inside(top, fullScreenLayers))) covered++;
+        }
+      }
+      const consentDialogs = outer.slice(0, 5).map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          tag: el.tagName.toLowerCase(), id: el.id || "", role: el.getAttribute("role") || "",
+          ariaModal: el.getAttribute("aria-modal") === "true", position: getComputedStyle(el).position,
+          rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
+        };
+      });
       return {
+        consentDialogs,
+        consentDialogViewportShare: covered / points,
         title: document.title ?? "",
         elementCount: document.getElementsByTagName("*").length,
         bodyTextLength: text.length,
@@ -98,18 +171,33 @@ async function probe(url) {
   return rec;
 }
 
-const results = new Array(urls.length);
+let todo = urls;
+if (jsonl) {
+  let done = new Set();
+  try {
+    done = new Set((await readFile(outPath, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l).url));
+  } catch {}
+  todo = urls.filter((u) => !done.has(u));
+  console.log(`${urls.length - todo.length} already probed, ${todo.length} to go`);
+}
+const results = new Array(todo.length);
 let next = 0;
+let finished = 0;
 await Promise.all(
-  Array.from({ length: Math.min(concurrency, urls.length) }, async () => {
-    while (next < urls.length) {
+  Array.from({ length: Math.min(concurrency, todo.length) }, async () => {
+    while (next < todo.length) {
       const i = next++;
-      results[i] = await probe(urls[i]);
-      console.log(`${results[i].status === "ok" ? "ok" : "failed"} ${urls[i]}`);
+      results[i] = await probe(todo[i]);
+      finished++;
+      if (jsonl) await appendFile(outPath, JSON.stringify({ ...results[i], chromiumVersion: meta.chromiumVersion, userAgent: USER_AGENT }) + "\n");
+      console.log(`[${finished}/${todo.length}] ${results[i].status === "ok" ? "ok" : "failed"} ${todo[i]}`);
+      if (delayMax > 0) await sleep(delayMin + Math.random() * (delayMax - delayMin));
     }
   }),
 );
 await browser.close();
 meta.finishedAt = new Date().toISOString();
-await writeFile(outPath + ".tmp", JSON.stringify({ meta, pages: results }, null, 1));
-await rename(outPath + ".tmp", outPath);
+if (!jsonl) {
+  await writeFile(outPath + ".tmp", JSON.stringify({ meta, pages: results }, null, 1));
+  await rename(outPath + ".tmp", outPath);
+}
