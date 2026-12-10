@@ -1,0 +1,20 @@
+# Python / tooling
+.venv/
+__pycache__/
+.pytest_cache/
+*.tmp
+
+# Scanner dependencies (reinstall with `npm ci` from scanner/package-lock.json)
+scanner/node_modules/
+
+# Raw a11ymend reports and page probes contain HTML snippets from company sites:
+# kept locally (gzipped), not published. Available on request.
+data/raw/
+
+# Per-ticker QA lists (outliers, zeros): local working files only
+data/qa/
+
+# Pilot runs (test only)
+data/scan/pilot-*/
+data/processed/snapshot-pilot-*
+reports/quality-pilot-*
