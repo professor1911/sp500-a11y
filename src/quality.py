@@ -17,7 +17,7 @@ from common import DATA, REPORTS, date_arg, month_of, write_csv_once, write_text
 
 def raw_size_mb(label: str) -> float:
     raw = DATA / "raw" / label
-    return sum(p.stat().st_size for p in raw.glob("*.gz")) / 1e6 if raw.exists() else 0.0
+    return sum(p.stat().st_size for p in raw.rglob("*.gz")) / 1e6 if raw.exists() else 0.0
 
 
 def outlier_cutoff(values: pd.Series) -> float:
@@ -79,6 +79,11 @@ def missingness(companies: pd.DataFrame) -> pd.DataFrame:
     return out.loc[order]
 
 
+def first_value(col: pd.Series) -> str:
+    vals = [v for v in col.dropna().astype(str) if v]
+    return vals[0] if vals else "?"
+
+
 def build_report(df: pd.DataFrame, label: str, market: pd.DataFrame | None = None) -> tuple[str, pd.DataFrame]:
     df = add_market(df, market)
     df["outcome"] = [outcome(s, b) for s, b in zip(df["status"], df["blocked_type"].fillna("none"))]
@@ -103,9 +108,8 @@ def build_report(df: pd.DataFrame, label: str, market: pd.DataFrame | None = Non
     lines = [
         f"# Data quality: snapshot {label}",
         "",
-        f"Scan date {df['scan_date'].iloc[0]}; a11ymend {df['a11ymend_version'].iloc[0]}, "
-        f"axe-core {df['axe_version'].dropna().iloc[0] if df['axe_version'].notna().any() else '?'}, "
-        f"Chromium {df['chromium_version'].dropna().iloc[0] if df['chromium_version'].notna().any() else '?'}.",
+        f"Scan date {df['scan_date'].iloc[0]}; a11ymend {first_value(df['a11ymend_version'])}, "
+        f"axe-core {first_value(df['axe_version'])}, Chromium {first_value(df['chromium_version'])}.",
         "",
         "## Coverage",
         "",
@@ -136,7 +140,9 @@ def build_report(df: pd.DataFrame, label: str, market: pd.DataFrame | None = Non
                           df["blocked_type"].fillna("none"), margins=True, margins_name="total")
               .rename_axis(index="attempt 1", columns="last attempt")),
         "",
-        f"Pages retried the next day: {(pd.to_numeric(df['attempt_count']) > 1).sum()}; "
+        f"Pages retried (at least 2 hours after the first attempt; median gap "
+        f"{pd.to_numeric(df['retry_gap_minutes'], errors='coerce').median():.0f} min): "
+        f"{(pd.to_numeric(df['attempt_count']) > 1).sum()}; "
         f"scanned on the retry: {((pd.to_numeric(df['attempt_count']) > 1) & (df['status'] == 'scanned')).sum()}.",
         "",
         "### Coverage by sector (companies)",

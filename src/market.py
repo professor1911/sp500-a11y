@@ -42,7 +42,16 @@ def fetch_prices(symbols: list[str], as_of: dt.date) -> pd.DataFrame:
         group_by="column",
         threads=True,
     )
-    return data["Close"]
+    closes = data["Close"]
+    # the bulk download occasionally drops a symbol; fetch any empty series again on its own
+    for sym in [s for s in symbols if s not in closes or closes[s].dropna().empty]:
+        single = yf.download(sym, start=(as_of - dt.timedelta(days=380)).isoformat(),
+                             end=(as_of + dt.timedelta(days=1)).isoformat(), auto_adjust=True, progress=False)
+        if not single.empty:
+            col = single["Close"]
+            closes[sym] = col[sym] if isinstance(col, pd.DataFrame) else col
+            print(f"  {sym}: re-downloaded on its own")
+    return closes
 
 
 def fetch_market_caps(symbols: list[str], pause: float = 0.3) -> dict[str, tuple[float | None, str]]:

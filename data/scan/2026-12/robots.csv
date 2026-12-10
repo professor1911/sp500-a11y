@@ -1,0 +1,501 @@
+url,robots_status,robots_detail,robots_http,robots_checked_at
+https://abc.xyz/,allowed,rules allow,200,2026-12-10T10:03:40+00:00
+https://axon.com/,allowed,rules allow,200,2026-12-10T10:03:41+00:00
+https://bd.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:03:42+00:00
+https://biz.dominos.com/,allowed,rules allow,200,2026-12-10T10:03:42+00:00
+https://comfortsystemsusa.com/,allowed,rules allow,200,2026-12-10T10:03:43+00:00
+https://emcorgroup.com/,allowed,rules allow,200,2026-12-10T10:03:44+00:00
+https://fcx.com/,allowed,rules allow,200,2026-12-10T10:03:45+00:00
+https://home.globelifeinsurance.com/,allowed,rules allow,200,2026-12-10T10:03:45+00:00
+https://masco.com/,allowed,rules allow,200,2026-12-10T10:03:46+00:00
+https://my.xcelenergy.com/,allowed,rules allow,200,2026-12-10T10:03:46+00:00
+https://nucor.com/,allowed,rules allow,200,2026-12-10T10:03:47+00:00
+https://pultegroupinc.com/,allowed,rules allow,200,2026-12-10T10:03:48+00:00
+https://redditinc.com/,allowed,rules allow,200,2026-12-10T10:03:48+00:00
+https://robinhood.com/,allowed,rules allow,200,2026-12-10T10:03:48+00:00
+https://thewaltdisneycompany.com/,allowed,rules allow,200,2026-12-10T10:03:49+00:00
+https://tkogrp.com/,allowed,rules allow,200,2026-12-10T10:03:49+00:00
+https://uhs.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:03:50+00:00
+https://vistracorp.com/,allowed,rules allow,200,2026-12-10T10:03:52+00:00
+https://www.3m.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:03:52+00:00
+https://www.53.com/,allowed,rules allow,200,2026-12-10T10:03:55+00:00
+https://www.abbott.com/,allowed,rules allow,200,2026-12-10T10:04:03+00:00
+https://www.abbvie.com/,allowed,rules allow,200,2026-12-10T10:04:03+00:00
+https://www.aboutschwab.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:04:04+00:00
+https://www.accenture.com/,allowed,rules allow,200,2026-12-10T10:04:04+00:00
+https://www.adm.com/,disallowed,rules disallow,200,2026-12-10T10:04:05+00:00
+https://www.adobe.com/,allowed,rules allow,200,2026-12-10T10:04:06+00:00
+https://www.adp.com/,allowed,rules allow,200,2026-12-10T10:04:06+00:00
+https://www.aep.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:04:10+00:00
+https://www.aflac.com/,allowed,rules allow,200,2026-12-10T10:04:11+00:00
+https://www.agilent.com/,allowed,rules allow,200,2026-12-10T10:04:12+00:00
+https://www.aig.com/,allowed,rules allow,200,2026-12-10T10:04:12+00:00
+https://www.airbnb.com/,allowed,rules allow,200,2026-12-10T10:04:13+00:00
+https://www.airproducts.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:04:13+00:00
+https://www.ajg.com/,allowed,rules allow,200,2026-12-10T10:04:13+00:00
+https://www.akamai.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:04:13+00:00
+https://www.albemarle.com/,allowed,rules allow,200,2026-12-10T10:04:14+00:00
+https://www.aligntech.com/,allowed,rules allow,200,2026-12-10T10:04:15+00:00
+https://www.allegion.com/,allowed,rules allow,200,2026-12-10T10:04:16+00:00
+https://www.alliantenergy.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:04:16+00:00
+https://www.allstate.com/,allowed,rules allow,200,2026-12-10T10:04:21+00:00
+https://www.altria.com/,allowed,rules allow,200,2026-12-10T10:04:22+00:00
+https://www.amazon.com/,allowed,rules allow,200,2026-12-10T10:04:22+00:00
+https://www.amcor.com/,allowed,rules allow,200,2026-12-10T10:04:23+00:00
+https://www.amd.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:04:53+00:00
+https://www.ameren.com/,allowed,rules allow,200,2026-12-10T10:04:54+00:00
+https://www.americanexpress.com/,allowed,rules allow,200,2026-12-10T10:04:54+00:00
+https://www.americantower.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:04:54+00:00
+https://www.ameriprise.com/,allowed,rules allow,200,2026-12-10T10:04:54+00:00
+https://www.ametek.com/,allowed,no robots.txt (HTTP 429),429,2026-12-10T10:04:55+00:00
+https://www.amgen.com/,allowed,rules allow,200,2026-12-10T10:04:56+00:00
+https://www.amphenol.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:04:56+00:00
+https://www.amwater.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:04:56+00:00
+https://www.analog.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:05:26+00:00
+https://www.aon.com/,allowed,rules allow,200,2026-12-10T10:05:27+00:00
+https://www.aosmith.com/,allowed,rules allow,200,2026-12-10T10:05:27+00:00
+https://www.apacorp.com/,allowed,rules allow,200,2026-12-10T10:05:30+00:00
+https://www.apollo.com/,allowed,rules allow,200,2026-12-10T10:05:32+00:00
+https://www.apple.com/,allowed,rules allow,200,2026-12-10T10:05:32+00:00
+https://www.appliedmaterials.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:05:32+00:00
+https://www.applovin.com/,allowed,rules allow,200,2026-12-10T10:05:32+00:00
+https://www.aptiv.com/,allowed,rules allow,200,2026-12-10T10:05:33+00:00
+https://www.archgroup.com/,allowed,rules allow,200,2026-12-10T10:05:34+00:00
+https://www.are.com/,allowed,rules allow,200,2026-12-10T10:05:35+00:00
+https://www.ares.com/,allowed,rules allow,200,2026-12-10T10:05:35+00:00
+https://www.arista.com/,allowed,rules allow,200,2026-12-10T10:05:37+00:00
+https://www.assurant.com/,allowed,rules allow,200,2026-12-10T10:05:38+00:00
+https://www.atmosenergy.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:05:39+00:00
+https://www.att.com/,allowed,rules allow,200,2026-12-10T10:05:40+00:00
+https://www.autodesk.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:05:40+00:00
+https://www.autozone.com/,allowed,rules allow,200,2026-12-10T10:05:41+00:00
+https://www.averydennison.com/,allowed,rules allow,200,2026-12-10T10:05:42+00:00
+https://www.bakerhughes.com/,allowed,rules allow,200,2026-12-10T10:05:42+00:00
+https://www.ball.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:05:42+00:00
+https://www.bankofamerica.com/,allowed,rules allow,200,2026-12-10T10:05:44+00:00
+https://www.baxter.com/,allowed,rules allow,200,2026-12-10T10:05:45+00:00
+https://www.bbrown.com/,allowed,rules allow,200,2026-12-10T10:05:45+00:00
+https://www.berkley.com/,allowed,rules allow,200,2026-12-10T10:05:47+00:00
+https://www.berkshirehathaway.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:05:48+00:00
+https://www.bestbuy.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:06:18+00:00
+https://www.biogen.com/,allowed,rules allow,200,2026-12-10T10:06:20+00:00
+https://www.blackrock.com/,allowed,rules allow,200,2026-12-10T10:06:21+00:00
+https://www.blackstone.com/,allowed,rules allow,200,2026-12-10T10:06:21+00:00
+https://www.block.xyz/,allowed,rules allow,200,2026-12-10T10:06:24+00:00
+https://www.bloomenergy.com/,allowed,rules allow,200,2026-12-10T10:06:24+00:00
+https://www.bms.com/,allowed,rules allow,200,2026-12-10T10:06:25+00:00
+https://www.bny.com/,allowed,rules allow,200,2026-12-10T10:06:25+00:00
+https://www.boeing.com/,allowed,rules allow,200,2026-12-10T10:06:25+00:00
+https://www.bookingholdings.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:06:25+00:00
+https://www.bostonscientific.com/,allowed,rules allow,200,2026-12-10T10:06:27+00:00
+https://www.broadcom.com/,allowed,rules allow,200,2026-12-10T10:06:27+00:00
+https://www.broadridge.com/,allowed,rules allow,200,2026-12-10T10:06:28+00:00
+https://www.brown-forman.com/,allowed,rules allow,200,2026-12-10T10:06:28+00:00
+https://www.bunge.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:06:29+00:00
+https://www.bxp.com/,allowed,rules allow,200,2026-12-10T10:06:30+00:00
+https://www.cadence.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:06:30+00:00
+https://www.camdenliving.com/,allowed,rules allow,200,2026-12-10T10:06:31+00:00
+https://www.capitalone.com/,allowed,rules allow,200,2026-12-10T10:06:31+00:00
+https://www.cardinalhealth.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:07:01+00:00
+https://www.carnivalcorp.com/,allowed,rules allow,200,2026-12-10T10:07:02+00:00
+https://www.carrier.com/,allowed,rules allow,200,2026-12-10T10:07:02+00:00
+https://www.carvana.com/,allowed,rules allow,200,2026-12-10T10:07:03+00:00
+https://www.caseys.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:07:03+00:00
+https://www.caterpillar.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:07:34+00:00
+https://www.cboe.com/,allowed,rules allow,200,2026-12-10T10:07:37+00:00
+https://www.cbrands.com/,allowed,rules allow,200,2026-12-10T10:07:37+00:00
+https://www.cbre.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:07:37+00:00
+https://www.cdw.com/,allowed,rules allow,200,2026-12-10T10:07:38+00:00
+https://www.cencora.com/,allowed,rules allow,200,2026-12-10T10:07:39+00:00
+https://www.centene.com/,disallowed,rules disallow,200,2026-12-10T10:07:39+00:00
+https://www.centerpointenergy.com/,allowed,rules allow,200,2026-12-10T10:07:39+00:00
+https://www.cfindustries.com/,unreachable,HTTP 500,500,2026-12-10T10:07:40+00:00
+https://www.charter.com/,unreachable,no response (ConnectTimeout),,2026-12-10T10:08:11+00:00
+https://www.chevron.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:08:11+00:00
+https://www.chipotle.com/,allowed,rules allow,200,2026-12-10T10:08:12+00:00
+https://www.chrobinson.com/,disallowed,rules disallow,200,2026-12-10T10:08:13+00:00
+https://www.chubb.com/,allowed,rules allow,200,2026-12-10T10:08:13+00:00
+https://www.churchdwight.com/,allowed,rules allow,200,2026-12-10T10:08:14+00:00
+https://www.ciena.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:08:14+00:00
+https://www.cinfin.com/,allowed,rules allow,200,2026-12-10T10:08:15+00:00
+https://www.cintas.com/,allowed,rules allow,200,2026-12-10T10:08:15+00:00
+https://www.cisco.com/,allowed,rules allow,200,2026-12-10T10:08:16+00:00
+https://www.citigroup.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:08:17+00:00
+https://www.citizensbank.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:08:18+00:00
+https://www.cmegroup.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:08:48+00:00
+https://www.cmsenergy.com/,allowed,rules allow,200,2026-12-10T10:08:49+00:00
+https://www.coca-colacompany.com/,allowed,rules allow,200,2026-12-10T10:08:49+00:00
+https://www.cognizant.com/,allowed,rules allow,200,2026-12-10T10:08:50+00:00
+https://www.coherent.com/,allowed,rules allow,200,2026-12-10T10:08:51+00:00
+https://www.coinbase.com/,allowed,rules allow,200,2026-12-10T10:08:51+00:00
+https://www.colgatepalmolive.com/,allowed,rules allow,200,2026-12-10T10:08:52+00:00
+https://www.comcast.com/,allowed,rules allow,200,2026-12-10T10:08:54+00:00
+https://www.conedison.com/,allowed,rules allow,200,2026-12-10T10:08:57+00:00
+https://www.conocophillips.com/,allowed,rules allow,200,2026-12-10T10:08:58+00:00
+https://www.constellationenergy.com/,allowed,rules allow,200,2026-12-10T10:08:58+00:00
+https://www.coopercos.com/,allowed,rules allow,200,2026-12-10T10:08:58+00:00
+https://www.copart.com/,allowed,rules allow,200,2026-12-10T10:08:59+00:00
+https://www.corning.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:08:59+00:00
+https://www.corpay.com/,allowed,rules allow,200,2026-12-10T10:09:00+00:00
+https://www.corporate.ferguson.com/,allowed,rules allow,200,2026-12-10T10:09:01+00:00
+https://www.costargroup.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:01+00:00
+https://www.costco.com/,allowed,rules allow,200,2026-12-10T10:09:01+00:00
+https://www.crh.com/,allowed,rules allow,200,2026-12-10T10:09:01+00:00
+https://www.criver.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:02+00:00
+https://www.crowdstrike.com/,allowed,rules allow,200,2026-12-10T10:09:02+00:00
+https://www.crowncastle.com/,allowed,rules allow,200,2026-12-10T10:09:03+00:00
+https://www.csx.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:03+00:00
+https://www.cummins.com/,allowed,rules allow,200,2026-12-10T10:09:04+00:00
+https://www.cvshealth.com/,allowed,rules allow,200,2026-12-10T10:09:05+00:00
+https://www.danaher.com/,allowed,rules allow,200,2026-12-10T10:09:06+00:00
+https://www.darden.com/,allowed,rules allow,200,2026-12-10T10:09:06+00:00
+https://www.datadoghq.com/,allowed,rules allow,200,2026-12-10T10:09:06+00:00
+https://www.davita.com/,allowed,rules allow,200,2026-12-10T10:09:07+00:00
+https://www.deckers.com/,allowed,rules allow,200,2026-12-10T10:09:09+00:00
+https://www.deere.com/,allowed,rules allow,200,2026-12-10T10:09:10+00:00
+https://www.dell.com/,allowed,rules allow,200,2026-12-10T10:09:10+00:00
+https://www.delta.com/,allowed,no robots.txt (HTTP 444),444,2026-12-10T10:09:11+00:00
+https://www.devonenergy.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:09:13+00:00
+https://www.dexcom.com/,allowed,rules allow,200,2026-12-10T10:09:13+00:00
+https://www.diamondbackenergy.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:14+00:00
+https://www.digitalrealty.com/,allowed,rules allow,200,2026-12-10T10:09:14+00:00
+https://www.dollargeneral.com/,allowed,rules allow,200,2026-12-10T10:09:15+00:00
+https://www.dollartree.com/,allowed,rules allow,200,2026-12-10T10:09:16+00:00
+https://www.dominionenergy.com/,unreachable,no response (ConnectionError),,2026-12-10T10:09:31+00:00
+https://www.doordash.com/,allowed,rules allow,200,2026-12-10T10:09:32+00:00
+https://www.dovercorporation.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:32+00:00
+https://www.dow.com/,allowed,rules allow,200,2026-12-10T10:09:33+00:00
+https://www.drhorton.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:33+00:00
+https://www.dteenergy.com/,allowed,rules allow,200,2026-12-10T10:09:35+00:00
+https://www.duke-energy.com/,allowed,rules allow,200,2026-12-10T10:09:35+00:00
+https://www.dupont.com/,allowed,rules allow,200,2026-12-10T10:09:37+00:00
+https://www.eaton.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:37+00:00
+https://www.ebayinc.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:37+00:00
+https://www.echostar.com/,allowed,rules allow,200,2026-12-10T10:09:39+00:00
+https://www.ecolab.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:40+00:00
+https://www.edison.com/,allowed,rules allow,200,2026-12-10T10:09:40+00:00
+https://www.edwards.com/,allowed,rules allow,200,2026-12-10T10:09:41+00:00
+https://www.elcompanies.com/,allowed,rules allow,200,2026-12-10T10:09:41+00:00
+https://www.elevancehealth.com/,allowed,rules allow,200,2026-12-10T10:09:41+00:00
+https://www.emerson.com/,allowed,rules allow,200,2026-12-10T10:09:42+00:00
+https://www.entergy.com/,allowed,rules allow,200,2026-12-10T10:09:42+00:00
+https://www.eogresources.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:09:44+00:00
+https://www.eqt.com/,allowed,rules allow,200,2026-12-10T10:09:44+00:00
+https://www.equifax.com/,allowed,rules allow,200,2026-12-10T10:09:45+00:00
+https://www.equinix.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:45+00:00
+https://www.erieinsurance.com/,allowed,rules allow,200,2026-12-10T10:09:46+00:00
+https://www.essexapartmenthomes.com/,allowed,no robots.txt (HTTP 429),429,2026-12-10T10:09:46+00:00
+https://www.everestglobal.com/,allowed,rules allow,200,2026-12-10T10:09:47+00:00
+https://www.evergy.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:47+00:00
+https://www.everpuredata.com/,allowed,rules allow,200,2026-12-10T10:09:49+00:00
+https://www.eversource.com/,allowed,rules allow,200,2026-12-10T10:09:49+00:00
+https://www.exeloncorp.com/,allowed,rules allow,200,2026-12-10T10:09:51+00:00
+https://www.expandenergy.com/,allowed,rules allow,200,2026-12-10T10:09:52+00:00
+https://www.expediagroup.com/,allowed,rules allow,200,2026-12-10T10:09:53+00:00
+https://www.expeditors.com/,allowed,rules allow,200,2026-12-10T10:09:54+00:00
+https://www.extraspace.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:55+00:00
+https://www.exxonmobil.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:55+00:00
+https://www.f5.com/,allowed,rules allow,200,2026-12-10T10:09:56+00:00
+https://www.factset.com/,allowed,rules allow,200,2026-12-10T10:09:57+00:00
+https://www.fastenal.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:09:57+00:00
+https://www.federalrealty.com/,allowed,rules allow,200,2026-12-10T10:09:59+00:00
+https://www.fedex.com/,allowed,rules allow,200,2026-12-10T10:09:59+00:00
+https://www.fedexfreight.com/,allowed,rules allow,200,2026-12-10T10:10:01+00:00
+https://www.fico.com/,allowed,rules allow,200,2026-12-10T10:10:01+00:00
+https://www.firstenergycorp.com/,allowed,rules allow,200,2026-12-10T10:10:02+00:00
+https://www.firstsolar.com/,allowed,rules allow,200,2026-12-10T10:10:03+00:00
+https://www.fiserv.com/,allowed,rules allow,200,2026-12-10T10:10:04+00:00
+https://www.fisglobal.com/,allowed,rules allow,200,2026-12-10T10:10:06+00:00
+https://www.flex.com/,allowed,rules allow,200,2026-12-10T10:10:06+00:00
+https://www.ford.com/,allowed,rules allow,200,2026-12-10T10:10:06+00:00
+https://www.fortinet.com/,disallowed,rules disallow,200,2026-12-10T10:10:07+00:00
+https://www.fortive.com/,allowed,rules allow,200,2026-12-10T10:10:07+00:00
+https://www.foxcorporation.com/,allowed,rules allow,200,2026-12-10T10:10:07+00:00
+https://www.franklintempleton.com/,allowed,rules allow,200,2026-12-10T10:10:08+00:00
+https://www.garmin.com/,allowed,rules allow,200,2026-12-10T10:10:08+00:00
+https://www.gartner.com/,allowed,rules allow,200,2026-12-10T10:10:09+00:00
+https://www.gd.com/,allowed,rules allow,200,2026-12-10T10:10:09+00:00
+https://www.geaerospace.com/,allowed,rules allow,200,2026-12-10T10:10:09+00:00
+https://www.gehealthcare.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:10:09+00:00
+https://www.gendigital.com/,allowed,rules allow,200,2026-12-10T10:10:10+00:00
+https://www.generac.com/,allowed,rules allow,200,2026-12-10T10:10:11+00:00
+https://www.generalmills.com/,allowed,rules allow,200,2026-12-10T10:10:11+00:00
+https://www.genpt.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:10:12+00:00
+https://www.gevernova.com/,allowed,rules allow,200,2026-12-10T10:10:12+00:00
+https://www.gilead.com/,allowed,rules allow,200,2026-12-10T10:10:14+00:00
+https://www.globalpayments.com/,allowed,rules allow,200,2026-12-10T10:10:15+00:00
+https://www.gm.com/,allowed,rules allow,200,2026-12-10T10:10:16+00:00
+https://www.godaddy.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:10:16+00:00
+https://www.goldmansachs.com/,allowed,rules allow,200,2026-12-10T10:10:16+00:00
+https://www.grainger.com/,allowed,rules allow,200,2026-12-10T10:10:17+00:00
+https://www.halliburton.com/,allowed,rules allow,200,2026-12-10T10:10:18+00:00
+https://www.hasbro.com/,allowed,rules allow,200,2026-12-10T10:10:19+00:00
+https://www.hcahealthcare.com/,allowed,no robots.txt (HTTP 429),429,2026-12-10T10:10:19+00:00
+https://www.healthpeak.com/,allowed,rules allow,200,2026-12-10T10:10:21+00:00
+https://www.henryschein.com/,allowed,rules allow,200,2026-12-10T10:10:21+00:00
+https://www.hii.com/,allowed,rules allow,200,2026-12-10T10:10:22+00:00
+https://www.hilton.com/,allowed,rules allow,200,2026-12-10T10:10:22+00:00
+https://www.homedepot.com/,allowed,rules allow,200,2026-12-10T10:10:23+00:00
+https://www.honeywell.com/,allowed,rules allow,200,2026-12-10T10:10:23+00:00
+https://www.honeywellaerospace.com/,allowed,rules allow,200,2026-12-10T10:10:23+00:00
+https://www.hormelfoods.com/,allowed,rules allow,200,2026-12-10T10:10:24+00:00
+https://www.hosthotels.com/,allowed,rules allow,200,2026-12-10T10:10:26+00:00
+https://www.howmet.com/,allowed,rules allow,200,2026-12-10T10:10:26+00:00
+https://www.hp.com/,allowed,rules allow,200,2026-12-10T10:10:27+00:00
+https://www.hpe.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:10:57+00:00
+https://www.hubbell.com/,allowed,rules allow,200,2026-12-10T10:10:58+00:00
+https://www.humana.com/,allowed,rules allow,200,2026-12-10T10:10:59+00:00
+https://www.huntington.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:11:00+00:00
+https://www.ibm.com/,allowed,rules allow,200,2026-12-10T10:11:01+00:00
+https://www.ice.com/,allowed,rules allow,200,2026-12-10T10:11:01+00:00
+https://www.idexcorp.com/,allowed,rules allow,200,2026-12-10T10:11:02+00:00
+https://www.idexx.com/,allowed,rules allow,200,2026-12-10T10:11:03+00:00
+https://www.iff.com/,allowed,rules allow,200,2026-12-10T10:11:03+00:00
+https://www.illumina.com/,allowed,rules allow,200,2026-12-10T10:11:04+00:00
+https://www.incyte.com/,allowed,rules allow,200,2026-12-10T10:11:05+00:00
+https://www.insulet.com/,allowed,rules allow,200,2026-12-10T10:11:06+00:00
+https://www.intel.com/,allowed,rules allow,200,2026-12-10T10:11:07+00:00
+https://www.interactivebrokers.com/,allowed,rules allow,200,2026-12-10T10:11:07+00:00
+https://www.internationalpaper.com/,allowed,rules allow,200,2026-12-10T10:11:09+00:00
+https://www.intuit.com/,allowed,rules allow,200,2026-12-10T10:11:10+00:00
+https://www.intuitive.com/,allowed,rules allow,200,2026-12-10T10:11:11+00:00
+https://www.invesco.com/,allowed,rules allow,200,2026-12-10T10:11:11+00:00
+https://www.invitationhomes.com/,allowed,rules allow,200,2026-12-10T10:11:12+00:00
+https://www.iqvia.com/,allowed,rules allow,200,2026-12-10T10:11:14+00:00
+https://www.irco.com/,allowed,no robots.txt (HTTP 429),429,2026-12-10T10:11:14+00:00
+https://www.ironmountain.com/,allowed,rules allow,200,2026-12-10T10:11:14+00:00
+https://www.itw.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:11:45+00:00
+https://www.jabil.com/,allowed,rules allow,200,2026-12-10T10:11:46+00:00
+https://www.jackhenry.com/,allowed,rules allow,200,2026-12-10T10:11:47+00:00
+https://www.jacobs.com/,allowed,rules allow,200,2026-12-10T10:11:47+00:00
+https://www.jbhunt.com/,allowed,rules allow,200,2026-12-10T10:11:48+00:00
+https://www.jmsmucker.com/,allowed,rules allow,200,2026-12-10T10:11:50+00:00
+https://www.jnj.com/,allowed,rules allow,200,2026-12-10T10:11:52+00:00
+https://www.johnsoncontrols.com/,allowed,rules allow,200,2026-12-10T10:11:52+00:00
+https://www.jpmorganchase.com/,allowed,rules allow,200,2026-12-10T10:11:52+00:00
+https://www.keurigdrpepper.com/,allowed,rules allow,200,2026-12-10T10:11:54+00:00
+https://www.key.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:12:24+00:00
+https://www.keysight.com/,allowed,rules allow,200,2026-12-10T10:12:25+00:00
+https://www.kimberly-clark.com/,allowed,rules allow,200,2026-12-10T10:12:26+00:00
+https://www.kimcorealty.com/,allowed,rules allow,200,2026-12-10T10:12:26+00:00
+https://www.kindermorgan.com/,allowed,rules allow,200,2026-12-10T10:12:27+00:00
+https://www.kkr.com/,allowed,rules allow,200,2026-12-10T10:12:27+00:00
+https://www.kla.com/,allowed,rules allow,200,2026-12-10T10:12:29+00:00
+https://www.kraftheinzcompany.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:12:32+00:00
+https://www.l3harris.com/,allowed,rules allow,200,2026-12-10T10:12:32+00:00
+https://www.labcorp.com/,allowed,rules allow,200,2026-12-10T10:12:32+00:00
+https://www.lamresearch.com/,allowed,rules allow,200,2026-12-10T10:12:33+00:00
+https://www.leidos.com/,allowed,rules allow,200,2026-12-10T10:12:33+00:00
+https://www.lennar.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:12:33+00:00
+https://www.lennox.com/,allowed,rules allow,200,2026-12-10T10:12:34+00:00
+https://www.lilly.com/,allowed,rules allow,200,2026-12-10T10:12:34+00:00
+https://www.linde.com/,allowed,rules allow,200,2026-12-10T10:12:35+00:00
+https://www.livenationentertainment.com/,allowed,no robots.txt (HTTP 429),429,2026-12-10T10:12:36+00:00
+https://www.lockheedmartin.com/,allowed,rules allow,200,2026-12-10T10:12:36+00:00
+https://www.loews.com/,allowed,rules allow,200,2026-12-10T10:12:37+00:00
+https://www.lowes.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:12:38+00:00
+https://www.lululemon.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:13:08+00:00
+https://www.lumentum.com/,allowed,rules allow,200,2026-12-10T10:13:09+00:00
+https://www.lyondellbasell.com/,allowed,rules allow,200,2026-12-10T10:13:09+00:00
+https://www.maac.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:10+00:00
+https://www.marathonpetroleum.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:10+00:00
+https://www.marriott.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:10+00:00
+https://www.marsh.com/,allowed,rules allow,200,2026-12-10T10:13:10+00:00
+https://www.martinmarietta.com/,allowed,rules allow,200,2026-12-10T10:13:10+00:00
+https://www.marvell.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:11+00:00
+https://www.mastercard.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:11+00:00
+https://www.mccormickcorporation.com/,allowed,rules allow,200,2026-12-10T10:13:12+00:00
+https://www.mcdonalds.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:12+00:00
+https://www.mckesson.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:12+00:00
+https://www.medtronic.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:13+00:00
+https://www.merck.com/,allowed,rules allow,200,2026-12-10T10:13:13+00:00
+https://www.meta.com/,allowed,rules allow,200,2026-12-10T10:13:14+00:00
+https://www.metlife.com/,allowed,rules allow,200,2026-12-10T10:13:15+00:00
+https://www.mgmresorts.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:13:45+00:00
+https://www.microchip.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:13:45+00:00
+https://www.micron.com/,allowed,rules allow,200,2026-12-10T10:13:45+00:00
+https://www.microsoft.com/,allowed,rules allow,200,2026-12-10T10:13:46+00:00
+https://www.modernatx.com/,allowed,rules allow,200,2026-12-10T10:13:46+00:00
+https://www.mondelezinternational.com/,allowed,rules allow,200,2026-12-10T10:13:46+00:00
+https://www.monolithicpower.com/,allowed,rules allow,200,2026-12-10T10:13:46+00:00
+https://www.monsterbevcorp.com/,allowed,rules allow,200,2026-12-10T10:13:47+00:00
+https://www.moodys.com/,allowed,rules allow,200,2026-12-10T10:13:47+00:00
+https://www.morganstanley.com/,allowed,rules allow,200,2026-12-10T10:13:48+00:00
+https://www.mosaicco.com/,allowed,rules allow,200,2026-12-10T10:13:50+00:00
+https://www.motorolasolutions.com/,allowed,rules allow,200,2026-12-10T10:13:50+00:00
+https://www.msci.com/,allowed,rules allow,200,2026-12-10T10:13:50+00:00
+https://www.mt.com/,allowed,rules allow,200,2026-12-10T10:13:50+00:00
+https://www.mtb.com/,allowed,rules allow,200,2026-12-10T10:13:51+00:00
+https://www.nasdaq.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:14:21+00:00
+https://www.nclhltd.com/,allowed,rules allow,200,2026-12-10T10:14:21+00:00
+https://www.netapp.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:14:22+00:00
+https://www.netflix.com/,disallowed,rules disallow,200,2026-12-10T10:14:22+00:00
+https://www.newmont.com/,allowed,rules allow,200,2026-12-10T10:14:23+00:00
+https://www.newscorp.com/,allowed,rules allow,200,2026-12-10T10:14:24+00:00
+https://www.nexteraenergy.com/,allowed,rules allow,200,2026-12-10T10:14:24+00:00
+https://www.nike.com/,allowed,rules allow,200,2026-12-10T10:14:24+00:00
+https://www.nisource.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:14:25+00:00
+https://www.nordson.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:14:25+00:00
+https://www.norfolksouthern.com/,allowed,rules allow,200,2026-12-10T10:14:26+00:00
+https://www.northerntrust.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:14:57+00:00
+https://www.northropgrumman.com/,allowed,rules allow,200,2026-12-10T10:14:57+00:00
+https://www.nrg.com/,allowed,rules allow,200,2026-12-10T10:15:00+00:00
+https://www.nvidia.com/,allowed,rules allow,200,2026-12-10T10:15:00+00:00
+https://www.nvrinc.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:15:01+00:00
+https://www.nxp.com/,allowed,rules allow,200,2026-12-10T10:15:02+00:00
+https://www.odfl.com/,allowed,rules allow,200,2026-12-10T10:15:04+00:00
+https://www.okta.com/,allowed,rules allow,200,2026-12-10T10:15:04+00:00
+https://www.omc.com/,allowed,rules allow,200,2026-12-10T10:15:04+00:00
+https://www.oneok.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:15:05+00:00
+https://www.onsemi.com/,allowed,rules allow,200,2026-12-10T10:15:06+00:00
+https://www.oracle.com/,allowed,rules allow,200,2026-12-10T10:15:06+00:00
+https://www.oreillyauto.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:15:06+00:00
+https://www.otis.com/,allowed,rules allow,200,2026-12-10T10:15:07+00:00
+https://www.oxy.com/,allowed,rules allow,200,2026-12-10T10:15:07+00:00
+https://www.paccar.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:15:08+00:00
+https://www.packagingcorp.com/,allowed,rules allow,200,2026-12-10T10:15:08+00:00
+https://www.palantir.com/,allowed,rules allow,200,2026-12-10T10:15:10+00:00
+https://www.paloaltonetworks.com/,allowed,rules allow,200,2026-12-10T10:15:11+00:00
+https://www.parker.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:15:11+00:00
+https://www.paychex.com/,allowed,rules allow,200,2026-12-10T10:15:11+00:00
+https://www.paypal.com/,allowed,rules allow,200,2026-12-10T10:15:12+00:00
+https://www.pentair.com/,allowed,rules allow,200,2026-12-10T10:15:12+00:00
+https://www.pepsico.com/,allowed,rules allow,200,2026-12-10T10:15:13+00:00
+https://www.pfizer.com/,allowed,rules allow,200,2026-12-10T10:15:13+00:00
+https://www.pg.com/,allowed,rules allow,200,2026-12-10T10:15:13+00:00
+https://www.pgecorp.com/,allowed,rules allow,200,2026-12-10T10:15:15+00:00
+https://www.phillips66.com/,allowed,rules allow,200,2026-12-10T10:15:16+00:00
+https://www.pinnaclewest.com/,allowed,rules allow,200,2026-12-10T10:15:16+00:00
+https://www.pmi.com/,allowed,rules allow,200,2026-12-10T10:15:17+00:00
+https://www.pnc.com/,allowed,rules allow,200,2026-12-10T10:15:17+00:00
+https://www.ppg.com/,allowed,rules allow,200,2026-12-10T10:15:18+00:00
+https://www.pplweb.com/,allowed,rules allow,200,2026-12-10T10:15:19+00:00
+https://www.principal.com/,allowed,rules allow,200,2026-12-10T10:15:19+00:00
+https://www.progressive.com/,allowed,rules allow,200,2026-12-10T10:15:20+00:00
+https://www.prologis.com/,allowed,rules allow,200,2026-12-10T10:15:21+00:00
+https://www.prudential.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:15:23+00:00
+https://www.pseg.com/,unreachable,no response (SSLError),,2026-12-10T10:15:24+00:00
+https://www.ptc.com/,allowed,rules allow,200,2026-12-10T10:15:25+00:00
+https://www.publicstorage.com/,allowed,rules allow,200,2026-12-10T10:15:25+00:00
+https://www.qnityelectronics.com/,allowed,rules allow,200,2026-12-10T10:15:25+00:00
+https://www.qualcomm.com/,allowed,rules allow,200,2026-12-10T10:15:26+00:00
+https://www.quantaservices.com/,allowed,rules allow,200,2026-12-10T10:15:27+00:00
+https://www.questdiagnostics.com/,allowed,rules allow,200,2026-12-10T10:15:28+00:00
+https://www.ralphlauren.com/,allowed,rules allow,200,2026-12-10T10:15:28+00:00
+https://www.raymondjames.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:15:59+00:00
+https://www.realtyincome.com/,allowed,rules allow,200,2026-12-10T10:15:59+00:00
+https://www.regencycenters.com/,allowed,rules allow,200,2026-12-10T10:16:01+00:00
+https://www.regeneron.com/,allowed,rules allow,200,2026-12-10T10:16:02+00:00
+https://www.regions.com/,allowed,rules allow,200,2026-12-10T10:16:04+00:00
+https://www.republicservices.com/,allowed,rules allow,200,2026-12-10T10:16:05+00:00
+https://www.resmed.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:05+00:00
+https://www.revvity.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:05+00:00
+https://www.rocketcompanies.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:06+00:00
+https://www.rockwellautomation.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:06+00:00
+https://www.rollins.com/,allowed,rules allow,200,2026-12-10T10:16:07+00:00
+https://www.ropertech.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:07+00:00
+https://www.rossstores.com/,allowed,rules allow,200,2026-12-10T10:16:08+00:00
+https://www.royalcaribbeangroup.com/,allowed,rules allow,200,2026-12-10T10:16:10+00:00
+https://www.rtx.com/,allowed,rules allow,200,2026-12-10T10:16:11+00:00
+https://www.salesforce.com/,allowed,rules allow,200,2026-12-10T10:16:12+00:00
+https://www.sandisk.com/,allowed,rules allow,200,2026-12-10T10:16:12+00:00
+https://www.sands.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:13+00:00
+https://www.sbasite.com/,allowed,rules allow,200,2026-12-10T10:16:14+00:00
+https://www.seagate.com/,allowed,rules allow,200,2026-12-10T10:16:14+00:00
+https://www.sempra.com/,allowed,rules allow,200,2026-12-10T10:16:15+00:00
+https://www.servicenow.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:15+00:00
+https://www.sharkninja.com/,allowed,rules allow,200,2026-12-10T10:16:16+00:00
+https://www.sherwin-williams.com/,allowed,rules allow,200,2026-12-10T10:16:16+00:00
+https://www.simon.com/,allowed,rules allow,200,2026-12-10T10:16:17+00:00
+https://www.skydance.com/,allowed,rules allow,200,2026-12-10T10:16:18+00:00
+https://www.skyworksinc.com/,allowed,rules allow,200,2026-12-10T10:16:19+00:00
+https://www.slb.com/,allowed,rules allow,200,2026-12-10T10:16:20+00:00
+https://www.smurfitwestrock.com/,allowed,rules allow,200,2026-12-10T10:16:21+00:00
+https://www.snapon.com/,allowed,rules allow,200,2026-12-10T10:16:21+00:00
+https://www.solventum.com/,allowed,rules allow,200,2026-12-10T10:16:23+00:00
+https://www.southerncompany.com/,allowed,rules allow,200,2026-12-10T10:16:24+00:00
+https://www.southwest.com/,allowed,rules allow,200,2026-12-10T10:16:24+00:00
+https://www.spglobal.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:24+00:00
+https://www.stanleyblackanddecker.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:16:25+00:00
+https://www.starbucks.com/,allowed,rules allow,200,2026-12-10T10:16:25+00:00
+https://www.statestreet.com/,allowed,rules allow,200,2026-12-10T10:16:26+00:00
+https://www.steeldynamics.com/,allowed,rules allow,200,2026-12-10T10:16:28+00:00
+https://www.steris.com/,allowed,rules allow,200,2026-12-10T10:16:29+00:00
+https://www.stock.walmart.com/,unreachable,no response (ConnectionError),,2026-12-10T10:16:33+00:00
+https://www.stryker.com/,allowed,rules allow,200,2026-12-10T10:16:34+00:00
+https://www.supermicro.com/,allowed,rules allow,200,2026-12-10T10:16:34+00:00
+https://www.synchrony.com/,allowed,rules allow,200,2026-12-10T10:16:34+00:00
+https://www.synopsys.com/,allowed,rules allow,200,2026-12-10T10:16:35+00:00
+https://www.sysco.com/,allowed,rules allow,200,2026-12-10T10:16:38+00:00
+https://www.t-mobile.com/,unreachable,no response (ConnectTimeout),,2026-12-10T10:17:38+00:00
+https://www.take2games.com/,allowed,rules allow,200,2026-12-10T10:17:38+00:00
+https://www.tapestry.com/,allowed,rules allow,200,2026-12-10T10:17:39+00:00
+https://www.targaresources.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:17:40+00:00
+https://www.target.com/,allowed,rules allow,200,2026-12-10T10:17:40+00:00
+https://www.te.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:17:40+00:00
+https://www.teledyne.com/,allowed,rules allow,200,2026-12-10T10:17:41+00:00
+https://www.teradyne.com/,allowed,rules allow,200,2026-12-10T10:17:41+00:00
+https://www.tesla.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:17:41+00:00
+https://www.texaspacific.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:17:42+00:00
+https://www.textron.com/,allowed,rules allow,200,2026-12-10T10:17:43+00:00
+https://www.thecignagroup.com/,allowed,rules allow,200,2026-12-10T10:17:45+00:00
+https://www.thecloroxcompany.com/,allowed,rules allow,200,2026-12-10T10:17:46+00:00
+https://www.thehartford.com/,allowed,rules allow,200,2026-12-10T10:17:47+00:00
+https://www.thehersheycompany.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:17:47+00:00
+https://www.thekrogerco.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:17:48+00:00
+https://www.thermofisher.com/,allowed,rules allow,200,2026-12-10T10:17:49+00:00
+https://www.ti.com/,allowed,rules allow,200,2026-12-10T10:17:49+00:00
+https://www.tjx.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:17:49+00:00
+https://www.tractorsupply.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:18:19+00:00
+https://www.tranetechnologies.com/,allowed,rules allow,200,2026-12-10T10:18:21+00:00
+https://www.transdigm.com/,allowed,rules allow,200,2026-12-10T10:18:21+00:00
+https://www.travelers.com/,allowed,rules allow,200,2026-12-10T10:18:22+00:00
+https://www.trimble.com/,allowed,rules allow,200,2026-12-10T10:18:22+00:00
+https://www.troweprice.com/,allowed,rules allow,200,2026-12-10T10:18:23+00:00
+https://www.truist.com/,allowed,rules allow,200,2026-12-10T10:18:24+00:00
+https://www.twilio.com/,allowed,rules allow,200,2026-12-10T10:18:25+00:00
+https://www.tylertech.com/,allowed,rules allow,200,2026-12-10T10:18:26+00:00
+https://www.tysonfoods.com/,allowed,rules allow,200,2026-12-10T10:18:27+00:00
+https://www.uber.com/,allowed,rules allow,200,2026-12-10T10:18:27+00:00
+https://www.udr.com/,allowed,rules allow,200,2026-12-10T10:18:29+00:00
+https://www.ulta.com/,allowed,rules allow,200,2026-12-10T10:18:29+00:00
+https://www.united.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:18:59+00:00
+https://www.unitedhealthgroup.com/,allowed,rules allow,200,2026-12-10T10:19:00+00:00
+https://www.unitedrentals.com/,allowed,rules allow,200,2026-12-10T10:19:01+00:00
+https://www.up.com/,allowed,rules allow,200,2026-12-10T10:19:02+00:00
+https://www.ups.com/,allowed,rules allow,200,2026-12-10T10:19:02+00:00
+https://www.usbank.com/,allowed,rules allow,200,2026-12-10T10:19:03+00:00
+https://www.valero.com/,allowed,rules allow,200,2026-12-10T10:19:03+00:00
+https://www.veeva.com/,allowed,rules allow,200,2026-12-10T10:19:03+00:00
+https://www.ventasreit.com/,allowed,rules allow,200,2026-12-10T10:19:04+00:00
+https://www.veralto.com/,allowed,rules allow,200,2026-12-10T10:19:04+00:00
+https://www.verisign.com/,allowed,rules allow,200,2026-12-10T10:19:04+00:00
+https://www.verisk.com/,allowed,rules allow,200,2026-12-10T10:19:05+00:00
+https://www.verizon.com/,allowed,rules allow,200,2026-12-10T10:19:06+00:00
+https://www.vertiv.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:19:06+00:00
+https://www.viatris.com/,allowed,rules allow,200,2026-12-10T10:19:07+00:00
+https://www.viciproperties.com/,allowed,rules allow,200,2026-12-10T10:19:07+00:00
+https://www.visa.com/,allowed,rules allow,200,2026-12-10T10:19:08+00:00
+https://www.vivmarkresidential.com/,allowed,rules allow,200,2026-12-10T10:19:11+00:00
+https://www.vrtx.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:19:12+00:00
+https://www.vulcanmaterials.com/,allowed,rules allow,200,2026-12-10T10:19:13+00:00
+https://www.vylor.com/,allowed,rules allow,200,2026-12-10T10:19:13+00:00
+https://www.wabteccorp.com/,allowed,rules allow,200,2026-12-10T10:19:14+00:00
+https://www.waters.com/,allowed,no robots.txt (HTTP 403),403,2026-12-10T10:19:14+00:00
+https://www.wecenergygroup.com/,allowed,no robots.txt (HTTP 404),404,2026-12-10T10:19:16+00:00
+https://www.wellsfargo.com/,allowed,rules allow,200,2026-12-10T10:19:17+00:00
+https://www.welltower.com/,allowed,rules allow,200,2026-12-10T10:19:19+00:00
+https://www.westerndigital.com/,allowed,rules allow,200,2026-12-10T10:19:19+00:00
+https://www.westpharma.com/,allowed,rules allow,200,2026-12-10T10:19:21+00:00
+https://www.weyerhaeuser.com/,allowed,rules allow,200,2026-12-10T10:19:21+00:00
+https://www.williams-sonomainc.com/,allowed,rules allow,200,2026-12-10T10:19:22+00:00
+https://www.williams.com/,allowed,rules allow,200,2026-12-10T10:19:24+00:00
+https://www.wm.com/,allowed,rules allow,200,2026-12-10T10:19:24+00:00
+https://www.workday.com/,allowed,rules allow,200,2026-12-10T10:19:24+00:00
+https://www.wtwco.com/,allowed,no robots.txt (HTTP 429),429,2026-12-10T10:19:24+00:00
+https://www.wynnresorts.com/,allowed,rules allow,200,2026-12-10T10:19:25+00:00
+https://www.xylem.com/,allowed,rules allow,200,2026-12-10T10:19:25+00:00
+https://www.yum.com/,unreachable,no response (ReadTimeout),,2026-12-10T10:19:55+00:00
+https://www.zebra.com/,allowed,rules allow,200,2026-12-10T10:19:57+00:00
+https://www.zimmerbiomet.com/,allowed,rules allow,200,2026-12-10T10:19:58+00:00
+https://www.zoetis.com/,allowed,rules allow,200,2026-12-10T10:19:59+00:00
