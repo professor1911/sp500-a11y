@@ -136,7 +136,9 @@ def build_report(df: pd.DataFrame, label: str, market: pd.DataFrame | None = Non
                           df["blocked_type"].fillna("none"), margins=True, margins_name="total")
               .rename_axis(index="attempt 1", columns="last attempt")),
         "",
-        f"Pages retried the next day: {(pd.to_numeric(df['attempt_count']) > 1).sum()}; "
+        f"Pages retried (at least 2 hours after the first attempt; median gap "
+        f"{pd.to_numeric(df['retry_gap_minutes'], errors='coerce').median():.0f} min): "
+        f"{(pd.to_numeric(df['attempt_count']) > 1).sum()}; "
         f"scanned on the retry: {((pd.to_numeric(df['attempt_count']) > 1) & (df['status'] == 'scanned')).sum()}.",
         "",
         "### Coverage by sector (companies)",
