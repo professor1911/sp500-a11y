@@ -6,17 +6,17 @@ Scan date 2026-12-10; a11ymend 0.2.0, axe-core 4.14.1, Chromium 159.0.8154.6.
 
 - Rows (tickers): **503**; companies: **500**
 - Tickers with a home page: 503 (100.0%)
-- Scanned cleanly: **373** (74.2% of all tickers, 74.2% of those with a home page)
-- Companies with at least one scanned ticker: 371 of 500
+- Scanned cleanly: **360** (71.6% of all tickers, 71.6% of those with a home page)
+- Companies with at least one scanned ticker: 358 of 500
 
 ### Status
 
 | status          |   tickers |
 |:----------------|----------:|
-| scanned         |       373 |
+| scanned         |       360 |
 | failed          |        94 |
 | skipped         |        28 |
-| suspect_blocked |         8 |
+| suspect_blocked |        21 |
 
 ### Failures and skips by code
 
@@ -55,25 +55,25 @@ Pages retried (at least 2 hours after the first attempt; median gap 359 min): 10
 |:-----------------------|------------:|----------:|----------:|:-----------|
 | Communication Services |          19 |        13 |         2 | 68%        |
 | Consumer Discretionary |          48 |        24 |        15 | 50%        |
-| Consumer Staples       |          33 |        29 |         1 | 88%        |
+| Consumer Staples       |          33 |        27 |         1 | 82%        |
 | Energy                 |          21 |        17 |         4 | 81%        |
-| Financials             |          77 |        57 |         9 | 74%        |
-| Health Care            |          59 |        45 |        10 | 76%        |
-| Industrials            |          83 |        63 |        11 | 76%        |
-| Information Technology |          76 |        56 |        16 | 74%        |
+| Financials             |          77 |        54 |         9 | 70%        |
+| Health Care            |          59 |        43 |        10 | 73%        |
+| Industrials            |          83 |        61 |        11 | 73%        |
+| Information Technology |          76 |        53 |        16 | 70%        |
 | Materials              |          24 |        19 |         3 | 79%        |
-| Real Estate            |          30 |        24 |         6 | 80%        |
+| Real Estate            |          30 |        23 |         6 | 77%        |
 | Utilities              |          30 |        24 |         3 | 80%        |
 
 ### Coverage by market-cap quintile (companies; 1 = smallest)
 
 |   cap_quintile |   companies |   scanned |   blocked | coverage   |
 |---------------:|------------:|----------:|----------:|:-----------|
-|              1 |         100 |        79 |        12 | 79%        |
-|              2 |         100 |        81 |         9 | 81%        |
-|              3 |         100 |        67 |        24 | 67%        |
-|              4 |         100 |        73 |        17 | 73%        |
-|              5 |         100 |        71 |        18 | 71%        |
+|              1 |         100 |        76 |        12 | 76%        |
+|              2 |         100 |        78 |         9 | 78%        |
+|              3 |         100 |        66 |        24 | 66%        |
+|              4 |         100 |        71 |        17 | 71%        |
+|              5 |         100 |        67 |        18 | 67%        |
 
 ### Missingness: blocked vs scanned companies
 
@@ -81,9 +81,9 @@ If blocked companies differ from scanned ones in size, return or sector, analyse
 
 | outcome            |   companies |   median market cap ($bn) | share in top cap quintile   | share in bottom cap quintile   | median 1y return   | largest sector               |
 |:-------------------|------------:|--------------------------:|:----------------------------|:-------------------------------|:-------------------|:-----------------------------|
-| scanned            |         371 |                      41.1 | 19%                         | 21%                            | +13.8%             | Industrials (17%)            |
+| scanned            |         358 |                      41.8 | 19%                         | 21%                            | +13.8%             | Industrials (17%)            |
 | blocked            |          80 |                      54.8 | 22%                         | 15%                            | +10.6%             | Information Technology (20%) |
-| other not measured |          49 |                      54   | 22%                         | 18%                            | +12.5%             | Financials (22%)             |
+| other not measured |          62 |                      51.6 | 24%                         | 19%                            | +12.3%             | Financials (23%)             |
 
 ## Duplicates
 
@@ -102,28 +102,30 @@ Tickers sharing a URL but not a company_id: 0.
 
 ## Possibly distorted pages
 
-- Marked `suspect_blocked` (challenge text or under 30 elements): **8**
+- Marked `suspect_blocked` (challenge text, under 30 elements, or under 100 characters of visible text at load = `empty_render`): **21**
 
 | suspect_reason   |   pages |
 |:-----------------|--------:|
+| empty_render     |      13 |
 | title            |       4 |
 | few_elements     |       4 |
 
 - Cross-domain redirects (kept, flagged): 4
-- Scanned with a visible consent banner: 174 of 373
-- Scanned with fewer than 100 elements: 15
+- Scanned with a visible consent banner (known selectors): 174 of 360
+- Scanned with a consent dialog (structure + text): 165 of 360; covering at least half of the first screen (`consent_dialog_covers_viewport`): **51**; not measured by the re-probe: 12
+- Scanned with fewer than 100 elements: 7
 
 ## Suspicious zeros
 
-Scanned pages with zero detected issues: **80**. Of these, 28 showed a consent banner and 5 had fewer than 100 elements. Zero means no issue was *detected* by the automated rules, not that the page is accessible.
+Scanned pages with zero detected issues: **73**. Of these, 30 had a consent dialog (10 covering at least half of the first screen) and 2 had fewer than 100 elements. Zero means no issue was *detected* by the automated rules, not that the page is accessible.
 
 ## Distribution and outliers
 
 |       |   total_issues |
 |:------|---------------:|
-| count |          373   |
-| mean  |            8.7 |
-| std   |           17.8 |
+| count |          360   |
+| mean  |            8.9 |
+| std   |           18.1 |
 | min   |            0   |
 | 25%   |            1   |
 | 50%   |            4   |
@@ -134,4 +136,4 @@ Upper fence (Q3 + 3 x IQR): 41 issues; pages above it: 13. Outliers are kept; th
 
 ## Raw data
 
-Gzipped raw reports and probes: 2.7 MB in `data/raw/2026-12/` (kept out of git because they contain HTML snippets; available on request).
+Gzipped raw reports and probes: 2.8 MB in `data/raw/2026-12/` (kept out of git because they contain HTML snippets; available on request).
