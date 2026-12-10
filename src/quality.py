@@ -173,21 +173,29 @@ def build_report(df: pd.DataFrame, label: str, market: pd.DataFrame | None = Non
         "",
         "## Possibly distorted pages",
         "",
-        f"- Marked `suspect_blocked` (challenge text or under 30 elements): "
+        f"- Marked `suspect_blocked` (challenge text, under 30 elements, or under 100 characters of "
+        f"visible text at load = `empty_render`): "
         f"**{(df['status'] == 'suspect_blocked').sum()}**",
         "",
         table(df.loc[df["status"] == "suspect_blocked", "suspect_reason"].str.split(":").str[0]
               .value_counts().rename("pages")) if (df["status"] == "suspect_blocked").any() else "",
         "",
         f"- Cross-domain redirects (kept, flagged): {int(df['cross_domain_redirect'].fillna(False).astype(bool).sum())}",
-        f"- Scanned with a visible consent banner: {int(scanned['consent_banner_visible'].astype(str).eq('True').sum())} "
-        f"of {len(scanned)}",
+        f"- Scanned with a visible consent banner (known selectors): "
+        f"{int(scanned['consent_banner_visible'].astype(str).eq('True').sum())} of {len(scanned)}",
+        f"- Scanned with a consent dialog (structure + text): "
+        f"{int(scanned['consent_dialog_present'].astype(str).eq('True').sum())} of {len(scanned)}; "
+        f"covering at least half of the first screen (`consent_dialog_covers_viewport`): "
+        f"**{int(scanned['consent_dialog_covers_viewport'].astype(str).eq('True').sum())}**; "
+        f"not measured by the re-probe: {int(scanned['consent_dialog_present'].astype(str).isin(['', 'nan', 'None']).sum())}",
         f"- Scanned with fewer than 100 elements: {int(qa.loc[qa['status'] == 'scanned', 'qa_low_elements'].sum())}",
         "",
         "## Suspicious zeros",
         "",
         f"Scanned pages with zero detected issues: **{len(zeros)}**. "
-        f"Of these, {int(zeros['consent_banner_visible'].astype(str).eq('True').sum())} showed a consent banner and "
+        f"Of these, {int(zeros['consent_dialog_present'].astype(str).eq('True').sum())} had a consent dialog "
+        f"({int(zeros['consent_dialog_covers_viewport'].astype(str).eq('True').sum())} covering at least half of the "
+        f"first screen) and "
         f"{int(zeros['qa_low_elements'].sum())} had fewer than 100 elements. Zero means no issue was *detected* by "
         "the automated rules, not that the page is accessible.",
         "",
