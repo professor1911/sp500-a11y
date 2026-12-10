@@ -139,7 +139,10 @@ Scripts never overwrite an existing output.
   become `suspect_blocked`), and consent-dialog detection. The original probe of 2026-12 had no
   dialog detection, so every scanned page was loaded once more for it (`src/consent_probe.py`,
   same User-Agent, viewport and pacing; times in `data/scan/2026-12/consent-probe.json` and per
-  row in `consent_probe_at`). From 2026-01 the per-page probe records dialogs during the scan.
+  row in `consent_probe_at`). Pages whose load failed in that pass (a cluster of timeouts and DNS
+  errors between 23:00 and 23:35 IST, pointing to the local connection) were loaded once more
+  with the same settings (`--pass 2`); both passes are kept and a page's first successful load
+  is used. From 2026-01 the per-page probe records dialogs during the scan.
 
 ## Next snapshot
 
@@ -167,6 +170,9 @@ uv run python src/market.py    --date $D
 uv run python src/scan.py      --date $D               # attempt 1, same day as market.py
 # at least 2 hours after attempt 1 finished:
 uv run python src/scan.py      --date $D --attempt 2   # retries every page that failed, once
+# snapshot 2026-12 only (dialog detection came after its scan); later snapshots skip this:
+#   uv run python src/consent_probe.py --date 2026-12-10            # needs a first flatten.py run
+#   uv run python src/consent_probe.py --date 2026-12-10 --pass 2   # pages whose load failed
 uv run python src/flatten.py   --date $D
 uv run python src/quality.py   --date $D
 
