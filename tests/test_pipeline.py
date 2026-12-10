@@ -125,9 +125,27 @@ def test_suspect_blocked_reason():
     assert suspect_blocked_reason("Home", "Access Denied You don't have permission", 60, 15).startswith("body:")
     assert suspect_blocked_reason("Home", "x" * 10, 10, 12) == "few_elements:12"
     assert suspect_blocked_reason("Client Challenge", "", 0, 14) == "title:client challenge"
+    # many elements but nothing visible yet: content not rendered at load
+    assert suspect_blocked_reason("Freight | Home", "", 0, 2400) == "empty_render:0"
+    assert suspect_blocked_reason("Acme", "x" * 99, 99, 500) == "empty_render:99"
+    assert suspect_blocked_reason("Acme", "x" * 100, 100, 500) == ""
     # a long normal page that happens to mention "access denied" somewhere is not flagged
     assert suspect_blocked_reason("Acme | Home", "access denied help article", 20_000, 900) == ""
     assert suspect_blocked_reason("Acme | Home", "Welcome", 5000, 800) == ""
+
+
+def test_consent_facts():
+    from flatten import consent_facts
+
+    assert consent_facts({"status": "ok", "consentDialogs": [{}], "consentDialogViewportShare": 1.0,
+                          "probedAt": "T"}) == {"consent_dialog_present": True, "consent_dialog_viewport_share": 1.0,
+                                                "consent_dialog_covers_viewport": True, "consent_probe_at": "T"}
+    bar = consent_facts({"status": "ok", "consentDialogs": [{}], "consentDialogViewportShare": 0.2})
+    assert bar["consent_dialog_present"] and not bar["consent_dialog_covers_viewport"]
+    assert consent_facts({"status": "ok", "consentDialogs": [], "consentDialogViewportShare": 0})[
+        "consent_dialog_present"] is False
+    assert consent_facts({"status": "ok"}) == {}  # older probe without dialog detection
+    assert consent_facts({"status": "failed"}) == {}
 
 
 def test_cross_domain():
@@ -265,6 +283,21 @@ def test_build_rejects_retry_inside_two_hour_gap(fake_snapshot):
         flatten.build(label, date)
 
 
+def test_build_uses_consent_reprobe_for_scanned_last_attempts(fake_snapshot):
+    label, date, _ = fake_snapshot
+    path = flatten.DATA / "raw" / label / "consent-probe.jsonl.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        for url, share in [("https://abc.xyz/", 1.0), ("https://bbb.com/", 0.2), ("https://aaa.com/", 1.0)]:
+            f.write(json.dumps({"url": url, "status": "ok", "consentDialogs": [{}],
+                                "consentDialogViewportShare": share, "probedAt": "2026-12-10T18:00:00Z"}) + "\n")
+    snap, _ = flatten.build(label, date)
+    df = snap.set_index("ticker")
+    assert df.loc["GOOG", "consent_dialog_covers_viewport"] == True  # noqa: E712
+    assert df.loc["BBB", "consent_dialog_covers_viewport"] == False  # noqa: E712  (retry was scanned)
+    assert pd.isna(df.loc["AAA", "consent_dialog_covers_viewport"])  # suspect page: not measured
+    assert pd.isna(df.loc["EEE", "consent_dialog_present"])  # failed page
+
+
 def test_build_refuses_without_retry(fake_snapshot):
     label, date, scan_dir = fake_snapshot
     (scan_dir / "attempt-2.json").unlink()
@@ -342,3 +375,5 @@ def test_zero_issue_sample_is_seeded_and_only_primary_zero_pages():
     assert set(a["ticker"]) <= {"A", "B", "C", "F"}
     with pytest.raises(ValueError):
         zero_issue_sample(snap, 5, "s")
+    fresh = zero_issue_sample(snap, 2, "s2", exclude=set(a["ticker"][:2]))
+    assert not set(fresh["ticker"]) & set(a["ticker"][:2])
