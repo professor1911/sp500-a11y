@@ -1,0 +1,33 @@
+{
+  "label": "2026-12",
+  "attempt": 1,
+  "snapshot_date": "2026-12-10",
+  "run_date": "2026-12-10",
+  "started_at": "2026-12-10T10:19:59+00:00",
+  "tools": {
+    "a11ymend": "0.2.0",
+    "a11ymend_core": "0.2.0",
+    "axe_core": "4.14.1",
+    "playwright": "1.65.2",
+    "node": "v22.18.0"
+  },
+  "user_agent": "a11ymend/0.2.0 (+https://github.com/professor1911/a11ymend)",
+  "a11ymend_flags": [
+    "--fail-on",
+    "none",
+    "--timeout",
+    "45000"
+  ],
+  "pacing": {
+    "lanes": 2,
+    "delay_s": [
+      3.0,
+      8.0
+    ],
+    "a11ymend_runs": "one per page"
+  },
+  "rules": "a11ymend default: wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa (not --strict)",
+  "viewport": "1280x800 (a11ymend default)",
+  "pages": 472,
+  "finished_at": "2026-12-10T11:34:15+00:00"
+}
