@@ -178,11 +178,12 @@ Every row records the versions that produced it.
   so some sites may serve it a different page than they serve people.
 - **The probe is a second page load,** a few seconds after the scan. It can differ
   from what a11ymend saw.
-- **Scan location.** Pages are loaded from the machine running the scan (snapshot
-  2026-12: India). Some sites redirect or change content by visitor location (for
-  example to a country site), so a scan can measure a regional version of a home
-  page rather than the US one. `final_url` and `cross_domain_redirect` show where a
-  page ended up. Later snapshots should run from the same location.
+- **Scan location: India, fixed.** Every snapshot is scanned from India, by design, so
+  snapshots stay comparable over time. Some sites redirect or change content by visitor
+  location (for example visa.com to visa.co.in, or hasbro.com to an Indian "where to buy"
+  page), so for those companies the dataset measures the version of the home page shown
+  to visitors in India, not the US one. Redirects are followed, not overridden;
+  `final_url` and `cross_domain_redirect` show where each page ended up.
 - **Blocked sites are not missing at random.** Sites that refuse automated clients
   may differ in size or sector. The quality report compares blocked and scanned
   companies; analyses should account for this.
