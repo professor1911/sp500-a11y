@@ -53,6 +53,8 @@ CHALLENGE_PATTERNS = [
 CHALLENGE_RE = re.compile("|".join(CHALLENGE_PATTERNS), re.I)
 MIN_ELEMENTS = 30  # a rendered corporate home page has hundreds; fewer suggests a stub or interstitial
 SHORT_BODY = 3000  # body-text matches only count on short pages, to avoid hits in long normal copy
+MIN_VISIBLE_TEXT = 100  # fewer visible characters at load: content not rendered yet, axe skips hidden content
+COVERS_VIEWPORT_SHARE = 0.5  # a consent dialog (with its backdrop) covering at least half of the first screen
 
 
 # ---------- classifiers (pure functions, unit-tested) ----------
@@ -86,7 +88,22 @@ def suspect_blocked_reason(title: str, body_head: str, body_len: int, element_co
         return f"body:{hit.group(0).lower()}"
     if element_count < MIN_ELEMENTS:
         return f"few_elements:{element_count}"
+    if body_len < MIN_VISIBLE_TEXT:
+        return f"empty_render:{body_len}"
     return ""
+
+
+def consent_facts(probe: dict) -> dict:
+    """Consent-dialog columns from a probe record that has dialog detection ({} if it does not)."""
+    if probe.get("status") != "ok" or "consentDialogViewportShare" not in probe:
+        return {}
+    share = float(probe["consentDialogViewportShare"])
+    return {
+        "consent_dialog_present": bool(probe.get("consentDialogs")),
+        "consent_dialog_viewport_share": round(share, 3),
+        "consent_dialog_covers_viewport": share >= COVERS_VIEWPORT_SHARE,
+        "consent_probe_at": probe.get("probedAt", ""),
+    }
 
 
 # second-level labels under two-letter country domains that act as public suffixes (co.in, com.au, ...)
@@ -189,6 +206,7 @@ def attempt_rows(label: str, n: int, urls: list[str]) -> pd.DataFrame:
             "probe_status": pr.get("status", ""),
             "probe_element_count": pr.get("elementCount"),
             "consent_banner_visible": any(c["visible"] for c in pr.get("consent", [])) if pr else None,
+            **consent_facts(pr),
         })
     return pd.DataFrame(rows)
 
@@ -237,6 +255,27 @@ def load_attempts(label: str) -> tuple[pd.DataFrame, dict]:
     return att, metas
 
 
+CONSENT_COLS = ["consent_dialog_present", "consent_dialog_viewport_share", "consent_dialog_covers_viewport",
+                "consent_probe_at"]
+
+
+def apply_consent_reprobe(att: pd.DataFrame, path: Path) -> pd.DataFrame:
+    """Fill consent-dialog columns from a later re-probe (snapshot 2026-12), matched by URL.
+    The values describe the page's last attempt; rows that were not scanned stay blank."""
+    for c in CONSENT_COLS:
+        if c not in att:
+            att[c] = None
+    if not path.exists():
+        return att
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        facts = {r["url"]: consent_facts(r) for r in map(json.loads, f) if r.get("url")}
+    last = att.groupby("url")["attempt"].transform("max") == att["attempt"]
+    measured = att["status"] == "scanned"  # not suspect_blocked pages: they were not the home page
+    for c in CONSENT_COLS:
+        att.loc[last & measured, c] = att.loc[last & measured, "url"].map(lambda u, c=c: facts.get(u, {}).get(c))
+    return att
+
+
 def build(label: str, date: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (snapshot: one row per ticker, attempts: one row per ticker and attempt)."""
     scan_dir = DATA / "scan" / label
@@ -244,6 +283,8 @@ def build(label: str, date: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     robots = read_csv(scan_dir / "robots.csv")
     universe = read_csv(DATA / "universe" / f"{date}.csv")
     att, metas = load_attempts(label)
+    att = apply_consent_reprobe(att, DATA / "raw" / label / "consent-probe.jsonl.gz")
+    att.loc[att["status"] != "scanned", CONSENT_COLS] = None  # only measured home pages carry consent facts
 
     # counts only for pages that were really scanned; blank (not zero) otherwise
     measured = att["status"] == "scanned"
@@ -304,13 +345,13 @@ def build(label: str, date: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         "suspect_reason", "robots_status", "attempt_count", "retry_gap_minutes",
         "attempt1_status", "attempt1_blocked_type", "attempt1_error_detail", "attempt1_scan_started_at",
         "duplicate_url", "share_class_duplicate",
-        *COUNT_COLS, "consent_banner_visible", "probe_element_count",
+        *COUNT_COLS, "consent_banner_visible", *CONSENT_COLS, "probe_element_count",
         "scan_date", "scan_started_at", "scan_finished_at", "duration_ms",
         "a11ymend_version", "axe_version", "playwright_version", "chromium_version", "node_version",
         "rule_tags", "user_agent", "viewport", "snapshot",
     ]
     att_cols = ["ticker", "company_id", "url", "attempt", "retry_gap_minutes", "status", "page_status", "final_url", "error_code",
-                "error_detail", "blocked_type", "suspect_reason", *COUNT_COLS, "consent_banner_visible",
+                "error_detail", "blocked_type", "suspect_reason", *COUNT_COLS, "consent_banner_visible", *CONSENT_COLS,
                 "probe_element_count", "scan_started_at", "scan_finished_at", "duration_ms",
                 "a11ymend_version", "axe_version", "chromium_version"]
     return df[cols].sort_values("ticker").reset_index(drop=True), attempts[att_cols]
