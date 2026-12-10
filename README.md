@@ -39,7 +39,8 @@ Scripts never overwrite an existing output.
   (one ticker per company, alphabetically first; the company-level analysis keeps
   only these rows), `company`, `gics_sector`, `gics_sub_industry`.
 - Page: `url` (input home page), `final_url` (after redirects), `cross_domain_redirect`
-  (flagged, not dropped).
+  (the page ended on a different registrable domain, e.g. visa.com to visa.co.in; a move to a
+  subdomain such as pg.com to us.pg.com does not count; flagged, not dropped).
 - Status: `status` is one of `scanned`, `suspect_blocked`, `failed` or `skipped`.
   `status_code` is a11ymend's error code (for example `NAVIGATION_FAILED`) or
   `NO_WEBSITE`, `ROBOTS_DISALLOWED`, `ROBOTS_UNREACHABLE`, `NOT_HTML`.

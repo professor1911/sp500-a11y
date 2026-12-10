@@ -124,6 +124,7 @@ def test_suspect_blocked_reason():
     assert suspect_blocked_reason("Just a moment...", "", 50, 20).startswith("title:")
     assert suspect_blocked_reason("Home", "Access Denied You don't have permission", 60, 15).startswith("body:")
     assert suspect_blocked_reason("Home", "x" * 10, 10, 12) == "few_elements:12"
+    assert suspect_blocked_reason("Client Challenge", "", 0, 14) == "title:client challenge"
     # a long normal page that happens to mention "access denied" somewhere is not flagged
     assert suspect_blocked_reason("Acme | Home", "access denied help article", 20_000, 900) == ""
     assert suspect_blocked_reason("Acme | Home", "Welcome", 5000, 800) == ""
@@ -131,7 +132,12 @@ def test_suspect_blocked_reason():
 
 def test_cross_domain():
     assert not is_cross_domain("https://apple.com/", "https://www.apple.com/us/")
+    assert not is_cross_domain("https://www.pg.com/", "https://us.pg.com/")
+    assert not is_cross_domain("https://www.aflac.com/", "https://new.aflac.com/insurance-policies")
     assert is_cross_domain("https://brand.com/", "https://www.parentco.com/")
+    assert is_cross_domain("https://www.visa.com/", "https://www.visa.co.in/")
+    assert is_cross_domain("https://www.americanexpress.com/", "https://americanexpress.bank.in/en-in/")
+    assert is_cross_domain("https://www.a.co.in/", "https://www.b.co.in/")
     assert not is_cross_domain("https://a.com/", "")
 
 

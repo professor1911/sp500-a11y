@@ -47,6 +47,8 @@ CHALLENGE_PATTERNS = [
     r"enable javascript and cookies to continue",
     r"please wait while we verify",
     r"bot (detection|protection|check)",
+    r"client challenge",
+    r"performing security verification",
 ]
 CHALLENGE_RE = re.compile("|".join(CHALLENGE_PATTERNS), re.I)
 MIN_ELEMENTS = 30  # a rendered corporate home page has hundreds; fewer suggests a stub or interstitial
@@ -87,14 +89,21 @@ def suspect_blocked_reason(title: str, body_head: str, body_len: int, element_co
     return ""
 
 
-def site_key(url: str) -> str:
-    host = (urlsplit(url).hostname or "").lower()
-    return host.removeprefix("www.")
+# second-level labels under two-letter country domains that act as public suffixes (co.in, com.au, ...)
+SECOND_LEVEL = {"co", "com", "net", "org", "gov", "ac", "edu", "bank", "or", "ne"}
+
+
+def registered_domain(url: str) -> str:
+    """Approximate registrable domain: 'us.pg.com' -> 'pg.com', 'www.visa.co.in' -> 'visa.co.in'."""
+    labels = (urlsplit(url).hostname or "").lower().rstrip(".").split(".")
+    if len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in SECOND_LEVEL:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
 
 
 def is_cross_domain(url: str, final_url: str) -> bool:
-    """True when the page ended up on a different host (www. ignored)."""
-    return bool(final_url) and site_key(url) != site_key(final_url)
+    """True when the page ended up on a different registrable domain (subdomain changes don't count)."""
+    return bool(final_url) and registered_domain(url) != registered_domain(final_url)
 
 
 MIN_RETRY_GAP_MINUTES = 120
