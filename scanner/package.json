@@ -1,0 +1,20 @@
+{
+  "name": "sp500-a11y-scanner",
+  "private": true,
+  "description": "Pinned scanner toolchain for sp500-a11y. Install with `npm ci`; never `npm install` on a re-scan.",
+  "type": "module",
+  "dependencies": {
+    "a11ymend": "0.2.0",
+    "@a11ymend/core": "0.2.0",
+    "@a11ymend/report": "0.2.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2"
+  },
+  "overrides": {
+    "@a11ymend/core": "0.2.0",
+    "@a11ymend/report": "0.2.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2",
+    "playwright-core": "1.65.2"
+  }
+}
