@@ -97,6 +97,22 @@ def is_cross_domain(url: str, final_url: str) -> bool:
     return bool(final_url) and site_key(url) != site_key(final_url)
 
 
+MIN_RETRY_GAP_MINUTES = 120
+
+
+def retry_gaps(att: pd.DataFrame) -> pd.Series:
+    """Minutes from the end of a page's first attempt to the start of its retry, indexed by URL.
+    Raises if any retry started less than MIN_RETRY_GAP_MINUTES after the first attempt."""
+    first = att[att["attempt"] == 1].set_index("url")["scan_finished_at"]
+    second = att[att["attempt"] == 2].set_index("url")["scan_started_at"]
+    gap = (pd.to_datetime(second, utc=True) - pd.to_datetime(first.reindex(second.index), utc=True))
+    minutes = (gap.dt.total_seconds() / 60).round().astype("Int64")
+    too_soon = minutes[minutes < MIN_RETRY_GAP_MINUTES]
+    if len(too_soon):
+        raise ValueError(f"retries inside the {MIN_RETRY_GAP_MINUTES}-minute gap: {too_soon.to_dict()}")
+    return minutes.rename("retry_gap_minutes")
+
+
 def blocked_type(page_status: str, error_detail: str, suspect_reason: str) -> str:
     """http_403 / http_429 when the site refused the page, challenge_page when a bot challenge was
     scanned instead of the home page, otherwise none."""
@@ -207,7 +223,7 @@ def load_attempts(label: str) -> tuple[pd.DataFrame, dict]:
     att = pd.concat(frames, ignore_index=True)
     failed1 = set(att.loc[(att["attempt"] == 1) & (att["page_status"] == "failed"), "url"])
     if failed1 and 2 not in metas:
-        raise SystemExit(f"{len(failed1)} pages failed in attempt 1; run attempt 2 on a later day first")
+        raise SystemExit(f"{len(failed1)} pages failed in attempt 1; run attempt 2 (at least 2 hours later) first")
     att["status"] = att.apply(attempt_status, axis=1)
     return att, metas
 
@@ -245,6 +261,10 @@ def build(label: str, date: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     for c in ["status", "blocked_type", "error_detail", "scan_started_at"]:
         df[f"attempt1_{c}"] = df["url"].map(first[c]).fillna("")
     df["attempt_count"] = df["attempt_count"].fillna(0).astype(int)
+    gaps = retry_gaps(att)
+    df["retry_gap_minutes"] = df["url"].map(gaps).astype("Int64")
+    attempts = attempts.assign(retry_gap_minutes=attempts["url"].map(gaps).where(attempts["attempt"] == 2)
+                               .astype("Int64"))
 
     no_url, robots_no = df["url"] == "", df["robots_status"].fillna("") != "allowed"
     df.loc[no_url | robots_no, "status"] = "skipped"
@@ -272,7 +292,7 @@ def build(label: str, date: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     cols = [
         "ticker", "company_id", "primary_ticker", "company", "gics_sector", "gics_sub_industry",
         "url", "final_url", "cross_domain_redirect", "status", "status_code", "error_detail", "blocked_type",
-        "suspect_reason", "robots_status", "attempt_count",
+        "suspect_reason", "robots_status", "attempt_count", "retry_gap_minutes",
         "attempt1_status", "attempt1_blocked_type", "attempt1_error_detail", "attempt1_scan_started_at",
         "duplicate_url", "share_class_duplicate",
         *COUNT_COLS, "consent_banner_visible", "probe_element_count",
@@ -280,7 +300,7 @@ def build(label: str, date: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         "a11ymend_version", "axe_version", "playwright_version", "chromium_version", "node_version",
         "rule_tags", "user_agent", "viewport", "snapshot",
     ]
-    att_cols = ["ticker", "company_id", "url", "attempt", "status", "page_status", "final_url", "error_code",
+    att_cols = ["ticker", "company_id", "url", "attempt", "retry_gap_minutes", "status", "page_status", "final_url", "error_code",
                 "error_detail", "blocked_type", "suspect_reason", *COUNT_COLS, "consent_banner_visible",
                 "probe_element_count", "scan_started_at", "scan_finished_at", "duration_ms",
                 "a11ymend_version", "axe_version", "chromium_version"]

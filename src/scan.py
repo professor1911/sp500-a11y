@@ -1,8 +1,9 @@
 """Step 4: scan every home page with the pinned a11ymend, slowly, in two attempts.
 
-Attempt 1 (scan date):  every home page that robots.txt allows.
-Attempt 2 (a later day): every page that failed in attempt 1 (HTTP 403/429 and all other
-                         failures), once. Both attempts are kept.
+Attempt 1 (scan date): every home page that robots.txt allows.
+Attempt 2:             every page that failed in attempt 1 (HTTP 403/429 and all other
+                       failures), once, and never less than 2 hours after that page's first
+                       attempt finished. Both attempts are kept.
 
 Pacing: one a11ymend run per page, two lanes in parallel (so at most two sites are loaded at
 the same time), and a random pause of 3-8 s after every page load in each lane. a11ymend has
@@ -50,6 +51,7 @@ DELAY_RANGE_S = (3.0, 8.0)
 TIMEOUT_MS = 45_000
 SCAN_FLAGS = ["--fail-on", "none", "--timeout", str(TIMEOUT_MS)]
 ROBOTS_TOKEN = "a11ymend"
+MIN_RETRY_GAP = dt.timedelta(hours=2)
 LEDGER_FIELDS = ["order", "url", "lane", "started_at", "finished_at", "scan_exit", "probe_exit", "delay_s"]
 
 
@@ -155,10 +157,17 @@ def retry_eligible(report_status: str) -> bool:
     return report_status == "failed"
 
 
-def check_retry_day(attempt1_started: str, today_iso: str) -> None:
-    first_day = dt.datetime.fromisoformat(attempt1_started).date()
-    if dt.date.fromisoformat(today_iso) <= first_day:
-        raise SystemExit(f"Attempt 2 must run on a later day than attempt 1 ({first_day}).")
+def retry_not_before(first_finished: str, gap: dt.timedelta = MIN_RETRY_GAP) -> dt.datetime:
+    """Earliest time a page may be retried: its first attempt's finish time plus the gap."""
+    return dt.datetime.fromisoformat(first_finished) + gap
+
+
+def check_retry_gap(not_before: dict[str, dt.datetime], now: dt.datetime) -> None:
+    """Refuse to start attempt 2 while any page is still inside its gap."""
+    if not_before and now < max(not_before.values()):
+        latest = max(not_before.values()).astimezone()
+        raise SystemExit(f"Attempt 2 can start at {latest:%Y-%m-%d %H:%M %Z} at the earliest "
+                         f"({MIN_RETRY_GAP} after the last failed page's first attempt).")
 
 
 # ---------- running ----------
@@ -208,7 +217,8 @@ def scan_one(url: str, out_dir: Path) -> tuple[int, int]:
     return scan_exit, probe_exit
 
 
-def run_attempt(n: int, urls: list[str], label: str, scan_dir: Path, raw_dir: Path) -> None:
+def run_attempt(n: int, urls: list[str], label: str, scan_dir: Path, raw_dir: Path,
+                not_before: dict[str, dt.datetime] | None = None) -> None:
     out_dir = raw_dir / f"attempt-{n}"
     out_dir.mkdir(parents=True, exist_ok=True)
     ledger_path = scan_dir / f"attempt-{n}-pages.csv"
@@ -233,6 +243,10 @@ def run_attempt(n: int, urls: list[str], label: str, scan_dir: Path, raw_dir: Pa
                     order, url = jobs.get_nowait()
                 except queue.Empty:
                     return
+                if not_before and url in not_before:  # per-page guard: never retry inside the gap
+                    wait = (not_before[url] - dt.datetime.now(dt.timezone.utc)).total_seconds()
+                    if wait > 0:
+                        time.sleep(wait)
                 started = now_utc()
                 scan_exit, probe_exit = scan_one(url, out_dir)
                 delay = round(random.uniform(*DELAY_RANGE_S), 1)
@@ -266,6 +280,7 @@ def start_meta(path: Path, n: int, label: str, date: str, user_agent: str, n_pag
         "pacing": {"lanes": LANES, "delay_s": list(DELAY_RANGE_S), "a11ymend_runs": "one per page"},
         "rules": "a11ymend default: wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa (not --strict)",
         "viewport": "1280x800 (a11ymend default)", "pages": n_pages,
+        **({"min_retry_gap_minutes": int(MIN_RETRY_GAP.total_seconds() // 60)} if n == 2 else {}),
     }
     path.write_text(json.dumps(meta, indent=2) + "\n")
     return meta
@@ -288,6 +303,7 @@ def main() -> None:
     scan_dir, raw_dir = DATA / "scan" / label, DATA / "raw" / label
     scan_dir.mkdir(parents=True, exist_ok=True)
     user_agent = scanner_user_agent()
+    not_before: dict[str, dt.datetime] = {}
 
     if args.attempt == 1:
         if args.date != today():
@@ -314,7 +330,6 @@ def main() -> None:
         first = attempt_meta_path(scan_dir, 1)
         if not first.exists() or "finished_at" not in json.loads(first.read_text()):
             raise SystemExit("Attempt 1 has not finished.")
-        check_retry_day(json.loads(first.read_text())["started_at"], today())
         list_path = scan_dir / "attempt-2-urls.txt"
         if not list_path.exists():
             out1 = raw_dir / "attempt-1"
@@ -323,10 +338,13 @@ def main() -> None:
                 if retry_eligible(read_report(out1 / f"{page_slug(u)}.json.gz")["pages"][0]["status"])]
             list_path.write_text("".join(f"{u}\n" for u in failed), newline="\n")
         order = list_path.read_text().split()
+        ledger1 = read_csv(scan_dir / "attempt-1-pages.csv").set_index("url")
+        not_before = {u: retry_not_before(ledger1.loc[u, "finished_at"]) for u in order}
+        check_retry_gap(not_before, dt.datetime.now(dt.timezone.utc))
 
     meta_path = attempt_meta_path(scan_dir, args.attempt)
     start_meta(meta_path, args.attempt, label, args.date, user_agent, len(order))
-    run_attempt(args.attempt, order, label, scan_dir, raw_dir)
+    run_attempt(args.attempt, order, label, scan_dir, raw_dir, not_before)
     finish_meta(meta_path)
     print(f"attempt {args.attempt} complete: {label}")
 

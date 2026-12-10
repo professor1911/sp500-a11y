@@ -47,7 +47,8 @@ Scripts never overwrite an existing output.
   `TLS`, `CONNECTION`, `CSP` and so on.
 - Blocking and attempts: `blocked_type` is `http_403`, `http_429`, `challenge_page` (a bot
   challenge was loaded instead of the home page) or `none`. `attempt_count` is 0 (not attempted),
-  1, or 2 (retried the next day). Status, counts and times come from the last attempt;
+  1, or 2 (retried). `retry_gap_minutes` is the time from the end of the first attempt to
+  the start of the retry (at least 120). Status, counts and times come from the last attempt;
   `attempt1_status`, `attempt1_blocked_type`, `attempt1_error_detail` and `attempt1_scan_started_at`
   keep the first. The attempts file has every attempt in full.
 - Counts (only when `status = scanned`; blank otherwise, never zero):
@@ -95,7 +96,10 @@ Scripts never overwrite an existing output.
    default rules (WCAG 2.0/2.1/2.2 A and AA tags; not `--strict`).
 6. **Two attempts.** Attempt 1 runs on the snapshot date. Every page that failed
    (HTTP 403 and 429 as well as timeouts and connection errors) gets exactly one more
-   try in attempt 2, which must run on a later day. Both attempts are kept. The
+   try in attempt 2, with the same pacing and User-Agent, and never less than 2 hours
+   after that page's first attempt finished. `scan.py` refuses to start attempt 2 earlier
+   and also waits per page; `flatten.py` stops if any retry was inside the gap. The gap
+   is recorded per row (`retry_gap_minutes`). Both attempts are kept. The
    User-Agent is never changed and no blocking is bypassed: a page that stays blocked
    is recorded as blocked.
 7. **Same conditions for every site.** Headless Chromium from the locked
@@ -134,8 +138,8 @@ uv run python src/universe.py  --date $D
 uv run python src/websites.py  --date $D   # then fill data/websites/$D-missing.csv into overrides.csv if needed
 uv run python src/market.py    --date $D
 uv run python src/scan.py      --date $D               # attempt 1, same day as market.py
-# next day (or later):
-uv run python src/scan.py      --date $D --attempt 2   # retries every page that failed
+# at least 2 hours after attempt 1 finished:
+uv run python src/scan.py      --date $D --attempt 2   # retries every page that failed, once
 uv run python src/flatten.py   --date $D
 uv run python src/quality.py   --date $D
 
@@ -194,7 +198,7 @@ Every row records the versions that produced it.
 ## Ethics
 
 - Only home pages are requested: one scan load and one probe load per site, at most
-  two sites at a time with random pauses, at most one retry (the next day), and
+  two sites at a time with random pauses, at most one retry (at least 2 hours later), and
   robots.txt is respected. Blocks are respected too: the User-Agent is never changed
   and no protection is bypassed.
 - a11ymend identifies itself in its User-Agent with a link to its project page.

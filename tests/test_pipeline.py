@@ -8,7 +8,7 @@ import flatten
 from flatten import blocked_type, classify_error, is_cross_domain, suspect_blocked_reason
 from market import one_year_return
 from quality import add_market, missingness, outcome
-from scan import check_retry_day, page_slug, retry_eligible, robots_decision, scan_order
+from scan import check_retry_gap, page_slug, retry_not_before, retry_eligible, robots_decision, scan_order
 from universe import parse_constituents
 from websites import build_table, normalise_home, yf_symbol
 
@@ -89,10 +89,16 @@ def test_page_slug_and_retry_rules():
     assert retry_eligible("failed") and not retry_eligible("scanned") and not retry_eligible("skipped")
 
 
-def test_retry_must_be_a_later_day():
-    with pytest.raises(SystemExit):
-        check_retry_day("2026-12-10T09:00:00+00:00", "2026-12-10")
-    check_retry_day("2026-12-10T09:00:00+00:00", "2026-12-11")
+def test_retry_waits_two_hours_after_each_first_attempt():
+    import datetime as dt
+
+    nb = {"https://a.com/": retry_not_before("2026-12-10T10:00:00+00:00"),
+          "https://b.com/": retry_not_before("2026-12-10T11:05:00+00:00")}
+    assert nb["https://a.com/"] == dt.datetime(2026, 12, 10, 12, 0, tzinfo=dt.timezone.utc)
+    with pytest.raises(SystemExit):  # b.com's gap ends at 13:05
+        check_retry_gap(nb, dt.datetime(2026, 12, 10, 13, 0, tzinfo=dt.timezone.utc))
+    check_retry_gap(nb, dt.datetime(2026, 12, 10, 13, 5, tzinfo=dt.timezone.utc))
+    check_retry_gap({}, dt.datetime(2026, 12, 10, 10, 0, tzinfo=dt.timezone.utc))  # nothing to retry
 
 
 # ---------- flatten ----------
@@ -203,10 +209,10 @@ def fake_snapshot(tmp_path, monkeypatch):
               error={"code": "NAVIGATION_FAILED", "message": "Could not load: HTTP 403 Forbidden"})))
     _write_gz(a1 / "fff.com.json.gz", _report(_page("https://fff.com/", "scanned", 1)))
     _write_gz(a1 / "probe-fff.com.json.gz", _probe("https://fff.com/"))
-    _write_gz(a2 / "bbb.com.json.gz", _report(_page("https://bbb.com/", "scanned", 7), at="2026-12-11T10:00:00.000Z"))
+    _write_gz(a2 / "bbb.com.json.gz", _report(_page("https://bbb.com/", "scanned", 7), at="2026-12-10T12:30:00.000Z"))
     _write_gz(a2 / "probe-bbb.com.json.gz", _probe("https://bbb.com/"))
     _write_gz(a2 / "eee.com.json.gz", _report(_page("https://eee.com/", "failed",
-              error={"code": "NAVIGATION_FAILED", "message": "Could not load: HTTP 403"}), at="2026-12-11T10:00:00.000Z"))
+              error={"code": "NAVIGATION_FAILED", "message": "Could not load: HTTP 403"}), at="2026-12-10T12:30:00.000Z"))
 
     pd.DataFrame({"order": range(1, 6), "url": allowed}).to_csv(scan_dir / "attempt-1-pages.csv", index=False)
     pd.DataFrame({"order": [1, 2], "url": ["https://bbb.com/", "https://eee.com/"]}).to_csv(
@@ -233,18 +239,27 @@ def test_build_joins_every_ticker_and_keeps_both_attempts(fake_snapshot):
     # 429 on day 1, scanned on day 2
     assert (df.loc["BBB", "status"], df.loc["BBB", "blocked_type"], df.loc["BBB", "attempt_count"]) == ("scanned", "none", 2)
     assert (df.loc["BBB", "attempt1_status"], df.loc["BBB", "attempt1_blocked_type"]) == ("failed", "http_429")
-    assert df.loc["BBB", "total_issues"] == 7 and df.loc["BBB", "scan_started_at"] == "2026-12-11T10:00:00Z"
+    assert df.loc["BBB", "total_issues"] == 7 and df.loc["BBB", "scan_started_at"] == "2026-12-10T12:30:00Z"
     # 403 on both days
     assert (df.loc["EEE", "status"], df.loc["EEE", "blocked_type"], df.loc["EEE", "attempt_count"]) == ("failed", "http_403", 2)
     assert (df.loc["CCC", "status"], df.loc["CCC", "status_code"], df.loc["CCC", "attempt_count"]) == ("skipped", "ROBOTS_DISALLOWED", 0)
     assert (df.loc["DDD", "status"], df.loc["DDD", "status_code"]) == ("skipped", "NO_WEBSITE")
     assert df.loc["FFF", "attempt_count"] == 1 and df.loc["FFF", "attempt1_blocked_type"] == "none"
+    assert df.loc["BBB", "retry_gap_minutes"] == 150 and pd.isna(df.loc["FFF", "retry_gap_minutes"])
     # long file: one row per ticker and attempt (share classes both present)
     assert len(attempts) == 2 + 1 + 2 + 2 + 1  # GOOG, GOOGL, AAA, BBB x2, EEE x2, FFF
     assert list(attempts.loc[attempts["ticker"] == "BBB", "attempt"]) == [1, 2]
 
 
-def test_build_refuses_without_next_day_retry(fake_snapshot):
+def test_build_rejects_retry_inside_two_hour_gap(fake_snapshot):
+    label, date, _ = fake_snapshot
+    a2 = flatten.DATA / "raw" / label / "attempt-2"
+    _write_gz(a2 / "bbb.com.json.gz", _report(_page("https://bbb.com/", "scanned", 7), at="2026-12-10T11:00:00.000Z"))
+    with pytest.raises(ValueError, match="gap"):
+        flatten.build(label, date)
+
+
+def test_build_refuses_without_retry(fake_snapshot):
     label, date, scan_dir = fake_snapshot
     (scan_dir / "attempt-2.json").unlink()
     with pytest.raises(SystemExit):
