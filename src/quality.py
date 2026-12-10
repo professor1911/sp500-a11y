@@ -30,15 +30,67 @@ def table(s: pd.Series | pd.DataFrame) -> str:
     return (s.to_frame() if isinstance(s, pd.Series) else s).to_markdown()
 
 
-def build_report(df: pd.DataFrame, label: str) -> tuple[str, pd.DataFrame]:
+def outcome(status: str, blocked: str) -> str:
+    """Company outcome for the missingness comparison."""
+    if status == "scanned":
+        return "scanned"
+    if blocked in ("http_403", "http_429", "challenge_page"):
+        return "blocked"
+    return "other not measured"
+
+
+def add_market(df: pd.DataFrame, market: pd.DataFrame | None) -> pd.DataFrame:
+    """Attach market cap, 1y return and market-cap quintile (1 = smallest), computed over companies
+    (primary tickers), and shared with the company's other share-class ticker."""
+    if market is None:
+        return df.assign(market_cap=float("nan"), return_1y=float("nan"), cap_quintile=pd.NA)
+    m = market[["ticker", "market_cap", "return_1y"]].copy()
+    m["market_cap"] = pd.to_numeric(m["market_cap"], errors="coerce")
+    m["return_1y"] = pd.to_numeric(m["return_1y"], errors="coerce")
+    out = df.merge(m, on="ticker", how="left")
+    prim = out[out["primary_ticker"].astype(str) == "True"].dropna(subset=["market_cap"])
+    q = pd.qcut(prim["market_cap"], 5, labels=[1, 2, 3, 4, 5])
+    by_company = dict(zip(prim["company_id"], q.astype(int)))
+    out["cap_quintile"] = out["company_id"].map(by_company).astype("Int64")
+    return out
+
+
+def coverage_by(df: pd.DataFrame, col: str) -> pd.DataFrame:
+    return (
+        df.groupby(col, dropna=False)
+        .agg(companies=("company_id", "size"), scanned=("status", lambda s: (s == "scanned").sum()),
+             blocked=("outcome", lambda s: (s == "blocked").sum()))
+        .assign(coverage=lambda t: (t["scanned"] / t["companies"]).map("{:.0%}".format))
+    )
+
+
+def missingness(companies: pd.DataFrame) -> pd.DataFrame:
+    """Compare scanned, blocked and otherwise-missing companies on size, return and sector mix."""
+    g = companies.groupby("outcome")
+    out = pd.DataFrame({
+        "companies": g.size(),
+        "median market cap ($bn)": g["market_cap"].median().div(1e9).round(1),
+        "share in top cap quintile": g["cap_quintile"].apply(lambda s: (s == 5).mean()).map("{:.0%}".format),
+        "share in bottom cap quintile": g["cap_quintile"].apply(lambda s: (s == 1).mean()).map("{:.0%}".format),
+        "median 1y return": g["return_1y"].median().map(lambda v: "" if pd.isna(v) else f"{v:+.1%}"),
+        "largest sector": g["gics_sector"].agg(lambda s: f"{s.mode().iloc[0]} ({(s == s.mode().iloc[0]).mean():.0%})"),
+    })
+    order = [o for o in ["scanned", "blocked", "other not measured"] if o in out.index]
+    return out.loc[order]
+
+
+def build_report(df: pd.DataFrame, label: str, market: pd.DataFrame | None = None) -> tuple[str, pd.DataFrame]:
+    df = add_market(df, market)
+    df["outcome"] = [outcome(s, b) for s, b in zip(df["status"], df["blocked_type"].fillna("none"))]
+    companies = df[df["primary_ticker"].astype(str) == "True"]
     scanned = df[df["status"] == "scanned"]
     with_url = df[df["url"] != ""]
-    totals = pd.to_numeric(scanned["total_issues"])
+    totals = pd.to_numeric(scanned["total_issues"], errors="coerce").dropna()
     cutoff = outlier_cutoff(totals) if len(totals) else float("nan")
 
     qa = df.assign(
-        qa_zero_issues=(df["status"] == "scanned") & (pd.to_numeric(df["total_issues"]) == 0),
-        qa_outlier=(df["status"] == "scanned") & (pd.to_numeric(df["total_issues"]) > cutoff),
+        qa_zero_issues=(df["status"] == "scanned") & (pd.to_numeric(df["total_issues"], errors="coerce") == 0),
+        qa_outlier=(df["status"] == "scanned") & (pd.to_numeric(df["total_issues"], errors="coerce") > cutoff),
         qa_low_elements=pd.to_numeric(df["probe_element_count"], errors="coerce") < 100,
     )
     flagged = qa[
@@ -75,16 +127,33 @@ def build_report(df: pd.DataFrame, label: str) -> tuple[str, pd.DataFrame]:
             .groupby(["status", "status_code", "error_detail"], dropna=False).size().rename("tickers")
         ) if df["status"].isin(["failed", "skipped"]).any() else "None.",
         "",
-        f"Pages retried: {(pd.to_numeric(df['attempts'], errors='coerce') > 1).sum()}; "
-        f"recovered on retry: {((pd.to_numeric(df['attempts'], errors='coerce') > 1) & (df['status'] == 'scanned')).sum()}.",
+        "### Blocking",
         "",
-        "### Coverage by sector",
+        "`blocked_type` on the last attempt (tickers). `http_403`/`http_429`: the site refused the page; "
+        "`challenge_page`: a bot challenge was loaded instead of the home page.",
         "",
-        table(
-            df.groupby("gics_sector")
-            .agg(tickers=("ticker", "size"), scanned=("status", lambda s: (s == "scanned").sum()))
-            .assign(coverage=lambda t: (t["scanned"] / t["tickers"]).map("{:.0%}".format))
-        ),
+        table(pd.crosstab(df["attempt1_blocked_type"].replace("", "not attempted"),
+                          df["blocked_type"].fillna("none"), margins=True, margins_name="total")
+              .rename_axis(index="attempt 1", columns="last attempt")),
+        "",
+        f"Pages retried the next day: {(pd.to_numeric(df['attempt_count']) > 1).sum()}; "
+        f"scanned on the retry: {((pd.to_numeric(df['attempt_count']) > 1) & (df['status'] == 'scanned')).sum()}.",
+        "",
+        "### Coverage by sector (companies)",
+        "",
+        table(coverage_by(companies, "gics_sector")),
+        "",
+        "### Coverage by market-cap quintile (companies; 1 = smallest)",
+        "",
+        table(coverage_by(companies, "cap_quintile")) if companies["cap_quintile"].notna().any()
+        else "No market data for this snapshot.",
+        "",
+        "### Missingness: blocked vs scanned companies",
+        "",
+        "If blocked companies differ from scanned ones in size, return or sector, analyses of the scanned "
+        "set are not representative of the index and need weighting or bounds.",
+        "",
+        table(missingness(companies)) if companies["market_cap"].notna().any() else "No market data.",
         "",
         "## Duplicates",
         "",
@@ -137,10 +206,12 @@ def main() -> None:
     p.add_argument("--label", help="snapshot label (default: month of --date)")
     args = p.parse_args()
     label = args.label or month_of(args.date)
-    df = pd.read_csv(DATA / "processed" / f"snapshot-{label}.csv", dtype={"ticker": str}, keep_default_na=False,
-                     na_values=[""])
-    df["url"] = df["url"].fillna("")
-    text, flagged = build_report(df, label)
+    df = pd.read_csv(DATA / "processed" / f"snapshot-{label}.csv", dtype=str, keep_default_na=False)
+    for c in ["primary_ticker", "cross_domain_redirect", "duplicate_url", "share_class_duplicate"]:
+        df[c] = df[c] == "True"
+    market_path = DATA / "market" / f"{df['scan_date'].iloc[0]}.csv"
+    market = pd.read_csv(market_path, dtype={"ticker": str}) if market_path.exists() else None
+    text, flagged = build_report(df, label, market)
     print(text)
     write_text_once(text, REPORTS / f"quality-{label}.md")
     write_csv_once(flagged, DATA / "qa" / f"{label}.csv")
