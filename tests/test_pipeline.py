@@ -298,6 +298,26 @@ def test_build_uses_consent_reprobe_for_scanned_last_attempts(fake_snapshot):
     assert pd.isna(df.loc["EEE", "consent_dialog_present"])  # failed page
 
 
+def test_build_fills_consent_from_second_pass_only_where_first_failed(fake_snapshot):
+    label, date, _ = fake_snapshot
+    raw = flatten.DATA / "raw" / label
+
+    def rec(url, ok, share, at):
+        r = {"url": url, "status": "ok" if ok else "failed", "probedAt": at}
+        return r | ({"consentDialogs": [{}], "consentDialogViewportShare": share} if ok else {})
+
+    with gzip.open(raw / "consent-probe.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps(rec("https://abc.xyz/", True, 1.0, "2026-12-10T17:00:00Z")) + "\n")
+        f.write(json.dumps(rec("https://bbb.com/", False, None, "2026-12-10T17:01:00Z")) + "\n")
+    with gzip.open(raw / "consent-probe-2.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write(json.dumps(rec("https://abc.xyz/", True, 0.0, "2026-12-10T19:00:00Z")) + "\n")
+        f.write(json.dumps(rec("https://bbb.com/", True, 0.6, "2026-12-10T19:01:00Z")) + "\n")
+    df = flatten.build(label, date)[0].set_index("ticker")
+    assert df.loc["GOOG", "consent_dialog_viewport_share"] == 1.0  # first successful load wins
+    assert df.loc["BBB", "consent_dialog_covers_viewport"] == True  # noqa: E712  (filled by pass 2)
+    assert df.loc["BBB", "consent_probe_at"] == "2026-12-10T19:01:00Z"
+
+
 def test_build_refuses_without_retry(fake_snapshot):
     label, date, scan_dir = fake_snapshot
     (scan_dir / "attempt-2.json").unlink()

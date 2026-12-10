@@ -259,16 +259,24 @@ CONSENT_COLS = ["consent_dialog_present", "consent_dialog_viewport_share", "cons
                 "consent_probe_at"]
 
 
-def apply_consent_reprobe(att: pd.DataFrame, path: Path) -> pd.DataFrame:
-    """Fill consent-dialog columns from a later re-probe (snapshot 2026-12), matched by URL.
-    The values describe the page's last attempt; rows that were not scanned stay blank."""
+def apply_consent_reprobe(att: pd.DataFrame, paths: list[Path]) -> pd.DataFrame:
+    """Fill consent-dialog columns from later re-probe passes (snapshot 2026-12), matched by URL.
+    Passes are read in order and a page's first successful load is used. The values describe
+    the page's last attempt; rows that were not scanned stay blank."""
     for c in CONSENT_COLS:
         if c not in att:
             att[c] = None
-    if not path.exists():
+    facts: dict[str, dict] = {}
+    for path in paths:
+        if not path.exists():
+            continue
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            for r in map(json.loads, f):
+                fact = consent_facts(r)
+                if r.get("url") and fact and r["url"] not in facts:
+                    facts[r["url"]] = fact
+    if not facts:
         return att
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        facts = {r["url"]: consent_facts(r) for r in map(json.loads, f) if r.get("url")}
     last = att.groupby("url")["attempt"].transform("max") == att["attempt"]
     measured = att["status"] == "scanned"  # not suspect_blocked pages: they were not the home page
     for c in CONSENT_COLS:
@@ -283,7 +291,8 @@ def build(label: str, date: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     robots = read_csv(scan_dir / "robots.csv")
     universe = read_csv(DATA / "universe" / f"{date}.csv")
     att, metas = load_attempts(label)
-    att = apply_consent_reprobe(att, DATA / "raw" / label / "consent-probe.jsonl.gz")
+    raw_dir = DATA / "raw" / label
+    att = apply_consent_reprobe(att, [raw_dir / "consent-probe.jsonl.gz", raw_dir / "consent-probe-2.jsonl.gz"])
     att.loc[att["status"] != "scanned", CONSENT_COLS] = None  # only measured home pages carry consent facts
 
     # counts only for pages that were really scanned; blank (not zero) otherwise
