@@ -40,7 +40,7 @@ classes dropped). Every number below comes from `src/analysis/run.py`. All table
 
    *Exploratory, not a finding:* one sector term, Financials compared with Industrials, is below the Holm
    threshold (rate ratio 0.54, 0.35–0.82, Holm-adjusted p = 0.04) and keeps its direction in all checks.
-   Treat it as a lead for the next snapshot, not a result. It depends on the reference category (the
+   Treat it as a hypothesis for other data to test, not a result. It depends on the reference category (the
    largest sector), it is one of 10 sector comparisons, and Financials is not significantly different
    from all other sectors pooled (Mann–Whitney, Holm-adjusted p = 0.57).
 7. **Detected issues and past returns are unrelated in this snapshot.** Spearman rho = 0.04 (−0.06 to
@@ -48,7 +48,7 @@ classes dropped). Every number below comes from `src/analysis/run.py`. All table
    after Holm correction. With n = 357 the test has 80% power (two-sided, alpha 0.05) only for
    correlations of |rho| ≥ 0.15. Weaker associations can't be ruled out, and within single sectors
    (13–61 companies) only correlations of 0.36–0.76 would be reliably detected. *Not a backtest. Issues were
-   measured after the returns (look-ahead bias). This snapshot is the baseline for forward tests.* No
+   measured after the returns (look-ahead bias), so this says nothing about future returns.* No
    trading strategy or "alpha" is implied.
 
 ## Robustness: findings 2–4 without the most common rule

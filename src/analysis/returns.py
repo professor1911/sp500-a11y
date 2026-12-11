@@ -1,7 +1,7 @@
 """Section 4: issues vs 1-year return, descriptive only.
 
-Not a backtest. Issues were measured after the returns (look-ahead bias). This snapshot is the
-baseline for forward tests.
+Not a backtest. Issues were measured after the returns (look-ahead bias), so this says nothing
+about future returns.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
 CAVEAT = ("Not a backtest. Issues were measured after the returns (look-ahead bias). "
-          "This snapshot is the baseline for forward tests.")
+          "This says nothing about future returns.")
 
 
 def spearman_ci(x: np.ndarray, y: np.ndarray, level: float = 0.95) -> dict:

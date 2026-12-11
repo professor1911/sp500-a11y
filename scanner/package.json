@@ -1,7 +1,7 @@
 {
   "name": "sp500-a11y-scanner",
   "private": true,
-  "description": "Pinned scanner toolchain for sp500-a11y. Install with `npm ci`; never `npm install` on a re-scan.",
+  "description": "Pinned scanner toolchain for sp500-a11y. Install with `npm ci`; never `npm install` when re-running.",
   "type": "module",
   "dependencies": {
     "a11ymend": "0.2.0",

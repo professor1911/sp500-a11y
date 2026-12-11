@@ -1,7 +1,9 @@
 # sp500-a11y
 
-Automated accessibility checks of S&P 500 company home pages, collected as
-alternative data, one dated snapshot at a time.
+A one-time snapshot (December 2026) of automated accessibility checks of S&P 500
+company home pages, collected as alternative data. It is not maintained as a series:
+no further scans are planned. The code is open and can be re-run by anyone to make
+their own snapshot (see Reproduce).
 
 ## Key findings (snapshot 2026-12)
 
@@ -22,7 +24,7 @@ company's home page on 2026-12-10. Unit: the company. Details, uncertainty and l
 - **Sectors, size, consent dialogs:** sectors differ little (Kruskal–Wallis p = 0.11, eta²_H = 0.016).
   Neither market cap nor consent dialogs show a clear association with issue counts.
 - **Returns:** no relationship with the past year's return (Spearman rho = 0.04, 95% CI −0.06 to 0.15).
-  This is not a backtest: issues were measured after the returns. This snapshot is the baseline for forward tests.
+  This is not a backtest: issues were measured after the returns, so it says nothing about future returns.
 
 Detected issues are indicators, not findings of non-compliance. Results are reported by sector and in
 aggregate only.
@@ -30,9 +32,9 @@ aggregate only.
 ## Question
 
 Do automatically detectable accessibility issues on S&P 500 home pages differ
-across sectors, firm size and recent stock performance, and how do they change
-over time? This repository builds the dataset and analyses each snapshot
-(first: [reports/analysis-2026-12.md](reports/analysis-2026-12.md)).
+across sectors, firm size and recent stock performance? This repository builds a
+one-time dataset (scanned 2026-12-10) and analyses it in
+[reports/analysis-2026-12.md](reports/analysis-2026-12.md).
 
 ## Disclosure
 
@@ -58,8 +60,9 @@ unchanged (version pinned below), with its default WCAG A/AA rules.
 | `reports/analysis-<month>-tables.md`, `-results.json`, `figures/` | every table and figure behind the summary | | |
 | `data/raw/<month>/` | gzipped raw a11ymend JSON reports and page probes. **Not in git** (see Raw data) | | |
 
-Snapshot folders are named by month. A re-scan next month adds new folders.
-Scripts never overwrite an existing output.
+Folders and files are named by the scan's month (`2026-12`). Scripts never
+overwrite an existing output, so a re-run on another date adds new folders beside
+these and leaves the December 2026 data untouched.
 
 ### Snapshot columns
 
@@ -170,16 +173,23 @@ Scripts never overwrite an existing output.
   row in `consent_probe_at`). Pages whose load failed in that pass (a cluster of timeouts and DNS
   errors between 23:00 and 23:35 IST, pointing to the local connection) were loaded once more
   with the same settings (`--pass 2`); both passes are kept and a page's first successful load
-  is used. From 2026-01 the per-page probe records dialogs during the scan.
+  is used. `scanner/probe.mjs` now records dialogs during the scan, so a re-run needs no re-probe.
 
-## Next snapshot
+## Re-running
 
-**Next snapshot: wait for visible content to settle before running axe.** a11ymend 0.2.0 runs
-axe when the page's `load` event fires, so pages that render their content later are measured
-nearly empty (caught as `empty_render`, but not measured). The plan is a settle option in
-a11ymend (for example `--settle`) and to switch to it from snapshot 2026-01. The change will be
-recorded here, in the pinned versions and in each row's `a11ymend_version`, because counts before
-and after it are not directly comparable.
+There is one snapshot, December 2026, and no further scans are planned. Anyone can
+re-run the pipeline (see Reproduce) to make their own snapshot on another date; it is
+written to new dated folders. Points to know before comparing a re-run with 2026-12:
+
+- **Wait for visible content to settle before running axe.** a11ymend 0.2.0 runs axe when
+  the page's `load` event fires, so pages that render their content later are measured
+  nearly empty (caught as `empty_render`, but not measured). A re-run that waits for
+  content to settle (for example with a later scanner version) will measure more pages,
+  and its counts are not directly comparable with 2026-12. Record the scanner version
+  (each row's `a11ymend_version` does this).
+- **Location, date and site changes.** Sites change, and some serve different pages by
+  visitor location (see Limitations), so differences between runs are not all changes in
+  accessibility.
 
 ## Reproduce
 
@@ -198,7 +208,7 @@ uv run python src/market.py    --date $D
 uv run python src/scan.py      --date $D               # attempt 1, same day as market.py
 # at least 2 hours after attempt 1 finished:
 uv run python src/scan.py      --date $D --attempt 2   # retries every page that failed, once
-# snapshot 2026-12 only (dialog detection came after its scan); later snapshots skip this:
+# snapshot 2026-12 only (dialog detection came after its scan); a re-run skips this:
 #   uv run python src/consent_probe.py --date 2026-12-10            # needs a first flatten.py run
 #   uv run python src/consent_probe.py --date 2026-12-10 --pass 2   # pages whose load failed
 uv run python src/flatten.py   --date $D
@@ -246,9 +256,8 @@ Every row records the versions that produced it.
   so some sites may serve it a different page than they serve people.
 - **The probe is a second page load,** a few seconds after the scan. It can differ
   from what a11ymend saw.
-- **Scan location: India, fixed.** Every snapshot is scanned from India, by design, so
-  snapshots stay comparable over time. Some sites redirect or change content by visitor
-  location (for example visa.com to visa.co.in, or hasbro.com to an Indian "where to buy"
+- **Scan location: India.** The snapshot was scanned from India. Some sites redirect or
+  change content by visitor location (for example visa.com to visa.co.in, or hasbro.com to an Indian "where to buy"
   page), so for those companies the dataset measures the version of the home page shown
   to visitors in India, not the US one. Redirects are followed, not overridden;
   `final_url` and `cross_domain_redirect` show where each page ended up.

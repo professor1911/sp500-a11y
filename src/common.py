@@ -1,8 +1,8 @@
 """Shared paths, dates and write-once helpers.
 
 Every output is named by date (or month) and written once. A re-run finds the
-existing file and reuses it instead of overwriting, so monthly re-scans only
-ever add new files.
+existing file and reuses it instead of overwriting, so a re-run on another date only
+ever adds new files.
 """
 
 from __future__ import annotations

@@ -188,7 +188,7 @@ Does each finding survive? (same direction in every specification and 95% CI exc
 
 ## 4. Returns (descriptive only)
 
-**Not a backtest. Issues were measured after the returns (look-ahead bias). This snapshot is the baseline for forward tests.**
+**Not a backtest. Issues were measured after the returns (look-ahead bias). This says nothing about future returns.**
 
 Spearman correlation between detected issues and 1-year total price return to the scan date (Fisher-z CI with the Bonett–Wright SE; Holm across sectors).
 
