@@ -1,7 +1,7 @@
 # Data licence
 
-The derived dataset in `data/processed/` (and the quality reports in `reports/`)
-is licensed under the Creative Commons Attribution 4.0 International licence
+The derived dataset in `data/processed/` and the reports in `reports/` (quality and
+analysis reports, tables and figures) are licensed under the Creative Commons Attribution 4.0 International licence
 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
 Attribution: "sp500-a11y, professor1911, snapshot <YYYY-MM>", with a link to the repository.
