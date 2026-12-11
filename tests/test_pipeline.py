@@ -323,3 +323,22 @@ def test_one_year_return():
     assert ret == pytest.approx(close.iloc[-1] / close.loc["2025-12-10"] - 1)
     assert one_year_return(close[close.index > "2026-06-01"], dt.date(2026, 12, 10))[0] is None
 
+
+
+# ---------- QA sample ----------
+
+
+def test_zero_issue_sample_is_seeded_and_only_primary_zero_pages():
+    from qa_zeros import zero_issue_sample
+
+    snap = pd.DataFrame({
+        "ticker": ["A", "B", "C", "D", "E", "F", "G"],
+        "status": ["scanned"] * 6 + ["suspect_blocked"],
+        "total_issues": ["0", "0", "0", "4", "0", "0", ""],
+        "primary_ticker": ["True", "True", "True", "True", "False", "True", "True"],
+    })
+    a = zero_issue_sample(snap, 3, "s")
+    assert list(a["ticker"]) == list(zero_issue_sample(snap, 3, "s")["ticker"])
+    assert set(a["ticker"]) <= {"A", "B", "C", "F"}
+    with pytest.raises(ValueError):
+        zero_issue_sample(snap, 5, "s")
