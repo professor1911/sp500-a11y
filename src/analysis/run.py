@@ -20,11 +20,12 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from analysis import SEED, data, describe, figures, missing, models, returns  # noqa: E402
+from analysis import SEED, data, describe, figures, missing, models, returns, sensitivity  # noqa: E402
 from analysis.data import REFERENCE_SECTOR  # noqa: E402
 from common import REPORTS, date_arg, month_of  # noqa: E402
 
 N_BOOT = 10_000
+SENSITIVITY_RULE = "label-content-name-mismatch"  # most common rule; heuristic (visual-label) check
 
 
 def analyse(label: str, date: str) -> dict:
@@ -47,6 +48,9 @@ def analyse(label: str, date: str) -> dict:
     r["weighted_medians"] = missing.weighted_vs_unweighted(df, w)
     r["balance"] = missing.balance(df, w)
     r["bounds"] = missing.bounds(df)
+    c = sensitivity.compare(df, rules, SENSITIVITY_RULE)
+    r["rule_sensitivity"] = sensitivity.compare_table(c)
+    r["rule_sensitivity_top"] = sensitivity.top_rules_side_by_side(c)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         fits, table = models.robustness(df, w)
@@ -152,6 +156,15 @@ def tables_md(r: dict) -> str:
         f"(Wilson 95% CI {b['observed_ci'][0]:.1%}–{b['observed_ci'][1]:.1%}). "
         f"Across all {b['companies']} companies, with {b['unmeasured']} unmeasured: "
         f"lower bound {b['lower']:.1%} (all unmeasured have none), upper bound {b['upper']:.1%} (all have one).",
+        "",
+        f"### Findings 2–4 without `{SENSITIVITY_RULE}`",
+        "",
+        "The rule's issues are subtracted per company (all its issues are rated serious), then the summary, "
+        "the share with at least one serious or critical issue, the bounds and the top 10 are recomputed.",
+        "",
+        r["rule_sensitivity"].to_markdown(),
+        "",
+        r["rule_sensitivity_top"].to_markdown(),
         "",
         "## 3. Negative binomial model of issues",
         "",

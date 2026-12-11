@@ -139,3 +139,17 @@ def test_min_detectable_rho():
     # Pearson/Fisher approximation: tanh((1.96 + 0.84) / sqrt(n - 3)); Spearman SE adds a little
     assert returns.min_detectable_rho(357) == pytest.approx(0.149, abs=0.002)
     assert returns.min_detectable_rho(54) > returns.min_detectable_rho(357)
+
+
+def test_exclude_rule_subtracts_counts_and_serious_share():
+    from analysis import sensitivity
+    df = pd.DataFrame({"ticker": ["A", "B", "C"], "scanned": [True, True, False],
+                       "issues": [5.0, 2.0, np.nan], "serious_critical": [2.0, 1.0, np.nan]})
+    rules = pd.DataFrame({"ticker": ["A", "A", "B"], "rule_id": ["x", "y", "y"],
+                          "impact": ["serious", "minor", "minor"], "issues": [2, 3, 2]})
+    out = sensitivity.exclude_rule(df, rules, "x").set_index("ticker")
+    assert (out.loc["A", "issues"], out.loc["A", "serious_critical"]) == (3, 0)
+    assert not bool(out.loc["A", "any_serious_critical"]) and bool(out.loc["B", "any_serious_critical"])
+    assert pd.isna(out.loc["C", "issues"])
+    with pytest.raises(ValueError):
+        sensitivity.exclude_rule(df.assign(issues=[1.0, 2.0, np.nan]), rules, "x")
