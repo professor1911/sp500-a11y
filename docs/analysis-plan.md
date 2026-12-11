@@ -37,3 +37,11 @@ Written before the analysis of snapshot 2026-12 starts, so the choices below are
 ## Reporting
 
 By sector and in aggregate only. No ranking or naming of individual companies (see README, Ethics).
+
+## Deviations in the 2026-12 analysis
+
+- 1-year return is not a model control: returns are analysed descriptively only (look-ahead bias).
+- Page size (log2 elements) and cross-domain redirects enter as robustness check (d), not the main model.
+- Reweighting uses a logit on log2 market cap + sector (inverse probability of being scanned, clipped at the
+  1st/99th percentiles), not sector × quintile cells.
+- Check 3 (pages under 100 elements) was replaced by excluding outliers above Q3 + 3 × IQR.

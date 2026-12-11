@@ -1,0 +1,1038 @@
+{
+ "label": "2026-12",
+ "date": "2026-12-10",
+ "seed": 20261210,
+ "n_boot": 10000,
+ "companies": 500,
+ "outcomes": {
+  "scanned": 358,
+  "blocked": 80,
+  "other not measured": 62
+ },
+ "summary": {
+  "n": 358,
+  "median": 4.0,
+  "q1": 1.0,
+  "q3": 11.0,
+  "iqr": 10.0,
+  "mean": 8.991620111731844,
+  "max": 266.0,
+  "zero_share": 0.2011173184357542,
+  "zero_n": 72
+ },
+ "top_rules": [
+  {
+   "index": 0,
+   "rule_id": "label-content-name-mismatch",
+   "companies": 145,
+   "impact": "serious",
+   "wcag": "2.5.3",
+   "issues": 483,
+   "share": 0.405027933
+  },
+  {
+   "index": 1,
+   "rule_id": "color-contrast",
+   "companies": 108,
+   "impact": "serious",
+   "wcag": "1.4.3",
+   "issues": 555,
+   "share": 0.3016759777
+  },
+  {
+   "index": 2,
+   "rule_id": "link-name",
+   "companies": 82,
+   "impact": "serious",
+   "wcag": "2.4.4;4.1.2",
+   "issues": 374,
+   "share": 0.2290502793
+  },
+  {
+   "index": 3,
+   "rule_id": "image-alt",
+   "companies": 60,
+   "impact": "critical",
+   "wcag": "1.1.1",
+   "issues": 264,
+   "share": 0.1675977654
+  },
+  {
+   "index": 4,
+   "rule_id": "target-size",
+   "companies": 54,
+   "impact": "serious",
+   "wcag": "2.5.8",
+   "issues": 399,
+   "share": 0.1508379888
+  },
+  {
+   "index": 5,
+   "rule_id": "button-name",
+   "companies": 41,
+   "impact": "critical",
+   "wcag": "4.1.2",
+   "issues": 93,
+   "share": 0.1145251397
+  },
+  {
+   "index": 6,
+   "rule_id": "aria-required-children",
+   "companies": 29,
+   "impact": "critical",
+   "wcag": "1.3.1",
+   "issues": 46,
+   "share": 0.0810055866
+  },
+  {
+   "index": 7,
+   "rule_id": "nested-interactive",
+   "companies": 28,
+   "impact": "serious",
+   "wcag": "4.1.2",
+   "issues": 101,
+   "share": 0.0782122905
+  },
+  {
+   "index": 8,
+   "rule_id": "list",
+   "companies": 24,
+   "impact": "serious",
+   "wcag": "1.3.1",
+   "issues": 50,
+   "share": 0.0670391061
+  },
+  {
+   "index": 9,
+   "rule_id": "meta-viewport",
+   "companies": 17,
+   "impact": "moderate",
+   "wcag": "1.4.4",
+   "issues": 17,
+   "share": 0.0474860335
+  }
+ ],
+ "sector_medians": [
+  {
+   "index": 0,
+   "sector": "Communication Services",
+   "n": 13,
+   "median": 2.0,
+   "ci_low": 0.0,
+   "ci_high": 8.0
+  },
+  {
+   "index": 1,
+   "sector": "Consumer Discretionary",
+   "n": 24,
+   "median": 2.5,
+   "ci_low": 0.0,
+   "ci_high": 5.0
+  },
+  {
+   "index": 2,
+   "sector": "Consumer Staples",
+   "n": 27,
+   "median": 4.0,
+   "ci_low": 2.0,
+   "ci_high": 9.0
+  },
+  {
+   "index": 3,
+   "sector": "Energy",
+   "n": 17,
+   "median": 1.0,
+   "ci_low": 0.0,
+   "ci_high": 9.0
+  },
+  {
+   "index": 4,
+   "sector": "Financials",
+   "n": 54,
+   "median": 3.0,
+   "ci_low": 2.0,
+   "ci_high": 4.0
+  },
+  {
+   "index": 5,
+   "sector": "Health Care",
+   "n": 43,
+   "median": 4.0,
+   "ci_low": 3.0,
+   "ci_high": 6.0
+  },
+  {
+   "index": 6,
+   "sector": "Industrials",
+   "n": 61,
+   "median": 6.0,
+   "ci_low": 4.0,
+   "ci_high": 9.0
+  },
+  {
+   "index": 7,
+   "sector": "Information Technology",
+   "n": 53,
+   "median": 6.0,
+   "ci_low": 4.0,
+   "ci_high": 9.0
+  },
+  {
+   "index": 8,
+   "sector": "Materials",
+   "n": 19,
+   "median": 7.0,
+   "ci_low": 1.0,
+   "ci_high": 14.0
+  },
+  {
+   "index": 9,
+   "sector": "Real Estate",
+   "n": 23,
+   "median": 5.0,
+   "ci_low": 1.0,
+   "ci_high": 13.0
+  },
+  {
+   "index": 10,
+   "sector": "Utilities",
+   "n": 24,
+   "median": 2.5,
+   "ci_low": 1.0,
+   "ci_high": 8.0
+  }
+ ],
+ "kruskal": {
+  "H": 15.684935525507504,
+  "df": 10,
+  "p": 0.10901369525265363,
+  "n": 358,
+  "epsilon2": 0.04393539362887256,
+  "eta2_H": 0.01638309949713978,
+  "epsilon2_null": 0.028011204481792718
+ },
+ "sector_vs_rest": [
+  {
+   "index": 0,
+   "sector": "Communication Services",
+   "n": 13,
+   "rank_biserial": -0.1638795987,
+   "p": 0.3136889494,
+   "p_holm": 1.0
+  },
+  {
+   "index": 1,
+   "sector": "Consumer Discretionary",
+   "n": 24,
+   "rank_biserial": -0.1652944112,
+   "p": 0.1740227291,
+   "p_holm": 1.0
+  },
+  {
+   "index": 2,
+   "sector": "Consumer Staples",
+   "n": 27,
+   "rank_biserial": 0.0456529037,
+   "p": 0.6922808208,
+   "p_holm": 1.0
+  },
+  {
+   "index": 3,
+   "sector": "Energy",
+   "n": 17,
+   "rank_biserial": -0.1914783509,
+   "p": 0.1805861596,
+   "p_holm": 1.0
+  },
+  {
+   "index": 4,
+   "sector": "Financials",
+   "n": 54,
+   "rank_biserial": -0.1616106238,
+   "p": 0.0570769669,
+   "p_holm": 0.5707696689
+  },
+  {
+   "index": 5,
+   "sector": "Health Care",
+   "n": 43,
+   "rank_biserial": -0.0072351421,
+   "p": 0.9389293099,
+   "p_holm": 1.0
+  },
+  {
+   "index": 6,
+   "sector": "Industrials",
+   "n": 61,
+   "rank_biserial": 0.1441187835,
+   "p": 0.0746656726,
+   "p_holm": 0.6719910535
+  },
+  {
+   "index": 7,
+   "sector": "Information Technology",
+   "n": 53,
+   "rank_biserial": 0.1759356635,
+   "p": 0.0398276413,
+   "p_holm": 0.4381040547
+  },
+  {
+   "index": 8,
+   "sector": "Materials",
+   "n": 19,
+   "rank_biserial": 0.1217202298,
+   "p": 0.3697983553,
+   "p_holm": 1.0
+  },
+  {
+   "index": 9,
+   "sector": "Real Estate",
+   "n": 23,
+   "rank_biserial": 0.0342634653,
+   "p": 0.7829890959,
+   "p_holm": 1.0
+  },
+  {
+   "index": 10,
+   "sector": "Utilities",
+   "n": 24,
+   "rank_biserial": -0.123502994,
+   "p": 0.3098978917,
+   "p_holm": 1.0
+  }
+ ],
+ "missing_or": [
+  {
+   "index": "sector: Communication Services",
+   "ratio": 1.1531989821,
+   "ci_low": 0.3855344446,
+   "ci_high": 3.4494139518,
+   "p": 0.7987383089,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Consumer Discretionary",
+   "ratio": 2.797066436,
+   "ci_low": 1.322298862,
+   "ci_high": 5.916650821,
+   "p": 0.0071276139,
+   "p_holm": 0.0712761391
+  },
+  {
+   "index": "sector: Consumer Staples",
+   "ratio": 0.6029531465,
+   "ci_low": 0.2189765177,
+   "ci_high": 1.6602350823,
+   "p": 0.3275935897,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Energy",
+   "ratio": 0.6161923182,
+   "ci_low": 0.1861211224,
+   "ci_high": 2.0400316096,
+   "p": 0.4279442855,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Financials",
+   "ratio": 1.1425942302,
+   "ci_low": 0.5717254173,
+   "ci_high": 2.2834765351,
+   "p": 0.7059248015,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Health Care",
+   "ratio": 0.9927778453,
+   "ci_low": 0.4659877403,
+   "ci_high": 2.1150939496,
+   "p": 0.9850141636,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Information Technology",
+   "ratio": 1.1007971193,
+   "ci_low": 0.545767051,
+   "ci_high": 2.2202774896,
+   "p": 0.7884841358,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Materials",
+   "ratio": 0.7693446735,
+   "ci_low": 0.2554733852,
+   "ci_high": 2.3168410526,
+   "p": 0.6410816261,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Real Estate",
+   "ratio": 0.9075921713,
+   "ci_low": 0.3400587245,
+   "ci_high": 2.4222979449,
+   "p": 0.8465004445,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Utilities",
+   "ratio": 0.7156178594,
+   "ci_low": 0.2579411771,
+   "ci_high": 1.9853709537,
+   "p": 0.5204181616,
+   "p_holm": 1.0
+  },
+  {
+   "index": "market cap (per doubling)",
+   "ratio": 1.110460531,
+   "ci_low": 0.9805350972,
+   "ci_high": 1.2576016856,
+   "p": 0.0988728724,
+   "p_holm": null
+  }
+ ],
+ "missing_model_n": 500,
+ "weights": {
+  "count": 358.0,
+  "mean": 1.3935890957666581,
+  "std": 0.17886960097554713,
+  "min": 1.1809995488735023,
+  "25%": 1.2867885540162731,
+  "50%": 1.3598165480551894,
+  "75%": 1.4305271253469471,
+  "max": 2.1047864066460655
+ },
+ "weighted_medians": [
+  {
+   "index": 0,
+   "sector": "Communication Services",
+   "n": 13,
+   "unweighted": 2.0,
+   "weighted": 2.0
+  },
+  {
+   "index": 1,
+   "sector": "Consumer Discretionary",
+   "n": 24,
+   "unweighted": 2.5,
+   "weighted": 3.0
+  },
+  {
+   "index": 2,
+   "sector": "Consumer Staples",
+   "n": 27,
+   "unweighted": 4.0,
+   "weighted": 4.0
+  },
+  {
+   "index": 3,
+   "sector": "Energy",
+   "n": 17,
+   "unweighted": 1.0,
+   "weighted": 1.0
+  },
+  {
+   "index": 4,
+   "sector": "Financials",
+   "n": 54,
+   "unweighted": 3.0,
+   "weighted": 3.0
+  },
+  {
+   "index": 5,
+   "sector": "Health Care",
+   "n": 43,
+   "unweighted": 4.0,
+   "weighted": 4.0
+  },
+  {
+   "index": 6,
+   "sector": "Industrials",
+   "n": 61,
+   "unweighted": 6.0,
+   "weighted": 6.0
+  },
+  {
+   "index": 7,
+   "sector": "Information Technology",
+   "n": 53,
+   "unweighted": 6.0,
+   "weighted": 6.0
+  },
+  {
+   "index": 8,
+   "sector": "Materials",
+   "n": 19,
+   "unweighted": 7.0,
+   "weighted": 7.0
+  },
+  {
+   "index": 9,
+   "sector": "Real Estate",
+   "n": 23,
+   "unweighted": 5.0,
+   "weighted": 5.0
+  },
+  {
+   "index": 10,
+   "sector": "Utilities",
+   "n": 24,
+   "unweighted": 2.5,
+   "weighted": 3.0
+  },
+  {
+   "index": 11,
+   "sector": "All sectors",
+   "n": 358,
+   "unweighted": 4.0,
+   "weighted": 4.0
+  }
+ ],
+ "balance": [
+  {
+   "sector": "Communication Services",
+   "index": 0.038,
+   "scanned": 0.0363128492,
+   "scanned_weighted": 0.037716626
+  },
+  {
+   "sector": "Consumer Discretionary",
+   "index": 0.096,
+   "scanned": 0.0670391061,
+   "scanned_weighted": 0.0931311876
+  },
+  {
+   "sector": "Consumer Staples",
+   "index": 0.066,
+   "scanned": 0.0754189944,
+   "scanned_weighted": 0.0660739448
+  },
+  {
+   "sector": "Energy",
+   "index": 0.042,
+   "scanned": 0.0474860335,
+   "scanned_weighted": 0.0418143465
+  },
+  {
+   "sector": "Financials",
+   "index": 0.154,
+   "scanned": 0.1508379888,
+   "scanned_weighted": 0.1550323071
+  },
+  {
+   "sector": "Health Care",
+   "index": 0.118,
+   "scanned": 0.1201117318,
+   "scanned_weighted": 0.1184642892
+  },
+  {
+   "sector": "Industrials",
+   "index": 0.166,
+   "scanned": 0.1703910615,
+   "scanned_weighted": 0.1662747844
+  },
+  {
+   "sector": "Information Technology",
+   "index": 0.152,
+   "scanned": 0.1480446927,
+   "scanned_weighted": 0.152907181
+  },
+  {
+   "sector": "Materials",
+   "index": 0.048,
+   "scanned": 0.0530726257,
+   "scanned_weighted": 0.048111808
+  },
+  {
+   "sector": "Real Estate",
+   "index": 0.06,
+   "scanned": 0.0642458101,
+   "scanned_weighted": 0.0602080499
+  },
+  {
+   "sector": "Utilities",
+   "index": 0.06,
+   "scanned": 0.0670391061,
+   "scanned_weighted": 0.0602654757
+  },
+  {
+   "sector": "median market cap ($bn)",
+   "index": 46.256257024,
+   "scanned": 41.815250944,
+   "scanned_weighted": 44.152131584
+  }
+ ],
+ "bounds": {
+  "yes": 285,
+  "scanned": 358,
+  "unmeasured": 142,
+  "companies": 500,
+  "observed": 0.7960893854748603,
+  "observed_ci": [
+   0.7513135991806489,
+   0.8345783566249291
+  ],
+  "lower": 0.57,
+  "upper": 0.854
+ },
+ "nb_main": [
+  {
+   "index": "sector: Communication Services",
+   "irr": 0.6377271073,
+   "ci_low": 0.3294560525,
+   "ci_high": 1.2344464772,
+   "p": 0.1818983785,
+   "p_holm": 0.9094918925
+  },
+  {
+   "index": "sector: Consumer Discretionary",
+   "irr": 2.0668025006,
+   "ci_low": 0.6392592861,
+   "ci_high": 6.6822221735,
+   "p": 0.2252774702,
+   "p_holm": 0.9094918925
+  },
+  {
+   "index": "sector: Consumer Staples",
+   "irr": 0.8864466657,
+   "ci_low": 0.5013935451,
+   "ci_high": 1.567207434,
+   "p": 0.6784456061,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Energy",
+   "irr": 0.5565035049,
+   "ci_low": 0.2766323053,
+   "ci_high": 1.1195227207,
+   "p": 0.100303601,
+   "p_holm": 0.7113362619
+  },
+  {
+   "index": "sector: Financials",
+   "irr": 0.5351749918,
+   "ci_low": 0.3487408062,
+   "ci_high": 0.8212754766,
+   "p": 0.0042221873,
+   "p_holm": 0.042221873
+  },
+  {
+   "index": "sector: Health Care",
+   "irr": 0.6831205438,
+   "ci_low": 0.440365919,
+   "ci_high": 1.0596952609,
+   "p": 0.0889170327,
+   "p_holm": 0.7113362619
+  },
+  {
+   "index": "sector: Information Technology",
+   "irr": 1.0433153071,
+   "ci_low": 0.661183332,
+   "ci_high": 1.6463010745,
+   "p": 0.8554210071,
+   "p_holm": 1.0
+  },
+  {
+   "index": "sector: Materials",
+   "irr": 1.558144348,
+   "ci_low": 0.7782303284,
+   "ci_high": 3.1196597209,
+   "p": 0.2105375815,
+   "p_holm": 0.9094918925
+  },
+  {
+   "index": "sector: Real Estate",
+   "irr": 0.6592844783,
+   "ci_low": 0.3802569516,
+   "ci_high": 1.1430587171,
+   "p": 0.1378743209,
+   "p_holm": 0.8272459256
+  },
+  {
+   "index": "sector: Utilities",
+   "irr": 0.5753244394,
+   "ci_low": 0.333625749,
+   "ci_high": 0.9921242938,
+   "p": 0.0467670599,
+   "p_holm": 0.4209035395
+  },
+  {
+   "index": "market cap (per doubling)",
+   "irr": 1.0492026271,
+   "ci_low": 0.9610151447,
+   "ci_high": 1.1454826273,
+   "p": 0.2836119397,
+   "p_holm": null
+  },
+  {
+   "index": "consent dialog present",
+   "irr": 1.2906960946,
+   "ci_low": 0.9592735186,
+   "ci_high": 1.736622951,
+   "p": 0.0919202613,
+   "p_holm": null
+  },
+  {
+   "index": "dialog covers first screen",
+   "irr": 0.7946291337,
+   "ci_low": 0.5388865273,
+   "ci_high": 1.1717410404,
+   "p": 0.2460002581,
+   "p_holm": null
+  }
+ ],
+ "nb_alpha": 1.6602452445502378,
+ "nb_n": 347,
+ "robustness": [
+  {
+   "index": 0,
+   "spec": "main",
+   "n": 347,
+   "term": "market cap (per doubling)",
+   "irr": 1.0492026271,
+   "ci_low": 0.9610151447,
+   "ci_high": 1.1454826273,
+   "p": 0.2836119397
+  },
+  {
+   "index": 1,
+   "spec": "main",
+   "n": 347,
+   "term": "consent dialog present",
+   "irr": 1.2906960946,
+   "ci_low": 0.9592735186,
+   "ci_high": 1.736622951,
+   "p": 0.0919202613
+  },
+  {
+   "index": 2,
+   "spec": "main",
+   "n": 347,
+   "term": "dialog covers first screen",
+   "irr": 0.7946291337,
+   "ci_low": 0.5388865273,
+   "ci_high": 1.1717410404,
+   "p": 0.2460002581
+  },
+  {
+   "index": 3,
+   "spec": "main",
+   "n": 347,
+   "term": "sector: Financials",
+   "irr": 0.5351749918,
+   "ci_low": 0.3487408062,
+   "ci_high": 0.8212754766,
+   "p": 0.0042221873
+  },
+  {
+   "index": 4,
+   "spec": "(a) no dialog covering first screen",
+   "n": 296,
+   "term": "market cap (per doubling)",
+   "irr": 1.0605378962,
+   "ci_low": 0.9598351451,
+   "ci_high": 1.1718060493,
+   "p": 0.2482341728
+  },
+  {
+   "index": 5,
+   "spec": "(a) no dialog covering first screen",
+   "n": 296,
+   "term": "consent dialog present",
+   "irr": 1.2633723758,
+   "ci_low": 0.9407570576,
+   "ci_high": 1.6966226796,
+   "p": 0.120180516
+  },
+  {
+   "index": 6,
+   "spec": "(a) no dialog covering first screen",
+   "n": 296,
+   "term": "sector: Financials",
+   "irr": 0.502717808,
+   "ci_low": 0.3077021724,
+   "ci_high": 0.8213305498,
+   "p": 0.0060358033
+  },
+  {
+   "index": 7,
+   "spec": "(b) no outliers (> 41 issues)",
+   "n": 335,
+   "term": "market cap (per doubling)",
+   "irr": 0.9980432488,
+   "ci_low": 0.9220111624,
+   "ci_high": 1.0803451921,
+   "p": 0.9613598657
+  },
+  {
+   "index": 8,
+   "spec": "(b) no outliers (> 41 issues)",
+   "n": 335,
+   "term": "consent dialog present",
+   "irr": 1.2124199601,
+   "ci_low": 0.9352204301,
+   "ci_high": 1.5717814885,
+   "p": 0.1458617798
+  },
+  {
+   "index": 9,
+   "spec": "(b) no outliers (> 41 issues)",
+   "n": 335,
+   "term": "dialog covers first screen",
+   "irr": 0.9043849103,
+   "ci_low": 0.6219878712,
+   "ci_high": 1.3149968092,
+   "p": 0.5987454974
+  },
+  {
+   "index": 10,
+   "spec": "(b) no outliers (> 41 issues)",
+   "n": 335,
+   "term": "sector: Financials",
+   "irr": 0.6118679143,
+   "ci_low": 0.4081493915,
+   "ci_high": 0.9172679229,
+   "p": 0.0174070279
+  },
+  {
+   "index": 11,
+   "spec": "(c) IPW-weighted",
+   "n": 347,
+   "term": "market cap (per doubling)",
+   "irr": 1.0495530081,
+   "ci_low": 0.9599302219,
+   "ci_high": 1.1475433231,
+   "p": 0.2882392115
+  },
+  {
+   "index": 12,
+   "spec": "(c) IPW-weighted",
+   "n": 347,
+   "term": "consent dialog present",
+   "irr": 1.2748065411,
+   "ci_low": 0.9387205141,
+   "ci_high": 1.731219988,
+   "p": 0.1199548552
+  },
+  {
+   "index": 13,
+   "spec": "(c) IPW-weighted",
+   "n": 347,
+   "term": "dialog covers first screen",
+   "irr": 0.8044203834,
+   "ci_low": 0.542454062,
+   "ci_high": 1.1928976085,
+   "p": 0.2789985581
+  },
+  {
+   "index": 14,
+   "spec": "(c) IPW-weighted",
+   "n": 347,
+   "term": "sector: Financials",
+   "irr": 0.5279549355,
+   "ci_low": 0.3447955995,
+   "ci_high": 0.8084105897,
+   "p": 0.0032995179
+  },
+  {
+   "index": 15,
+   "spec": "(d) + page elements, cross-domain redirect",
+   "n": 347,
+   "term": "market cap (per doubling)",
+   "irr": 0.9927937951,
+   "ci_low": 0.9174913039,
+   "ci_high": 1.0742766883,
+   "p": 0.8573848784
+  },
+  {
+   "index": 16,
+   "spec": "(d) + page elements, cross-domain redirect",
+   "n": 347,
+   "term": "consent dialog present",
+   "irr": 1.249904939,
+   "ci_low": 0.9333971283,
+   "ci_high": 1.6737381219,
+   "p": 0.1343111075
+  },
+  {
+   "index": 17,
+   "spec": "(d) + page elements, cross-domain redirect",
+   "n": 347,
+   "term": "dialog covers first screen",
+   "irr": 0.7695789141,
+   "ci_low": 0.5159482463,
+   "ci_high": 1.147889753,
+   "p": 0.1991884301
+  },
+  {
+   "index": 18,
+   "spec": "(d) + page elements, cross-domain redirect",
+   "n": 347,
+   "term": "sector: Financials",
+   "irr": 0.6151235155,
+   "ci_low": 0.4087070817,
+   "ci_high": 0.9257900249,
+   "p": 0.0198257042
+  }
+ ],
+ "survival": [
+  {
+   "index": 0,
+   "term": "market cap (per doubling)",
+   "main_irr": 1.0492026271,
+   "main_excludes_1": false,
+   "same_direction_all": false,
+   "excludes_1_in": "0/5",
+   "survives": false
+  },
+  {
+   "index": 1,
+   "term": "consent dialog present",
+   "main_irr": 1.2906960946,
+   "main_excludes_1": false,
+   "same_direction_all": true,
+   "excludes_1_in": "0/5",
+   "survives": false
+  },
+  {
+   "index": 2,
+   "term": "dialog covers first screen",
+   "main_irr": 0.7946291337,
+   "main_excludes_1": false,
+   "same_direction_all": true,
+   "excludes_1_in": "0/4",
+   "survives": false
+  },
+  {
+   "index": 3,
+   "term": "sector: Financials",
+   "main_irr": 0.5351749918,
+   "main_excludes_1": true,
+   "same_direction_all": true,
+   "excludes_1_in": "5/5",
+   "survives": true
+  }
+ ],
+ "returns": [
+  {
+   "index": 0,
+   "group": "All sectors",
+   "n": 357,
+   "rho": 0.0419667957,
+   "ci_low": -0.0621451202,
+   "ci_high": 0.1451752348,
+   "p": 0.429231913,
+   "p_holm": null
+  },
+  {
+   "index": 1,
+   "group": "Communication Services",
+   "n": 13,
+   "rho": -0.181589751,
+   "ci_low": -0.6687673243,
+   "ci_high": 0.4146861518,
+   "p": 0.552691853,
+   "p_holm": 1.0
+  },
+  {
+   "index": 2,
+   "group": "Consumer Discretionary",
+   "n": 24,
+   "rho": 0.0916723828,
+   "ci_low": -0.3244980141,
+   "ci_high": 0.4781069013,
+   "p": 0.6700892735,
+   "p_holm": 1.0
+  },
+  {
+   "index": 3,
+   "group": "Consumer Staples",
+   "n": 26,
+   "rho": 0.1086300378,
+   "ci_low": -0.2920667253,
+   "ci_high": 0.4768853585,
+   "p": 0.5973379998,
+   "p_holm": 1.0
+  },
+  {
+   "index": 4,
+   "group": "Energy",
+   "n": 17,
+   "rho": 0.0886547473,
+   "ci_low": -0.4102922284,
+   "ci_high": 0.5467535673,
+   "p": 0.7350938086,
+   "p_holm": 1.0
+  },
+  {
+   "index": 5,
+   "group": "Financials",
+   "n": 54,
+   "rho": -0.1907023474,
+   "ci_low": -0.4381991451,
+   "ci_high": 0.0836718599,
+   "p": 0.1671886047,
+   "p_holm": 1.0
+  },
+  {
+   "index": 6,
+   "group": "Health Care",
+   "n": 43,
+   "rho": 0.1835938233,
+   "ci_low": -0.1261234476,
+   "ci_high": 0.4606982969,
+   "p": 0.2386056471,
+   "p_holm": 1.0
+  },
+  {
+   "index": 7,
+   "group": "Industrials",
+   "n": 61,
+   "rho": -0.0508531237,
+   "ci_low": -0.2989983353,
+   "ci_high": 0.2037339958,
+   "p": 0.6971201522,
+   "p_holm": 1.0
+  },
+  {
+   "index": 8,
+   "group": "Information Technology",
+   "n": 53,
+   "rho": 0.0286633672,
+   "ci_low": -0.2435706508,
+   "ci_high": 0.2967107215,
+   "p": 0.838557923,
+   "p_holm": 1.0
+  },
+  {
+   "index": 9,
+   "group": "Materials",
+   "n": 19,
+   "rho": -0.2487910337,
+   "ci_low": -0.6361258134,
+   "ci_high": 0.2386968769,
+   "p": 0.3043746895,
+   "p_holm": 1.0
+  },
+  {
+   "index": 10,
+   "group": "Real Estate",
+   "n": 23,
+   "rho": 0.2768901289,
+   "ci_low": -0.1608621521,
+   "ci_high": 0.6236115341,
+   "p": 0.200879967,
+   "p_holm": 1.0
+  },
+  {
+   "index": 11,
+   "group": "Utilities",
+   "n": 24,
+   "rho": -0.2588017351,
+   "ci_low": -0.604130058,
+   "ci_high": 0.1683598446,
+   "p": 0.2220411997,
+   "p_holm": 1.0
+  }
+ ]
+}
