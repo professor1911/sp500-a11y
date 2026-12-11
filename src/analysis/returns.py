@@ -33,4 +33,15 @@ def returns_table(df: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame(rows)
     m = out["group"] != "All sectors"
     out.loc[m, "p_holm"] = multipletests(out.loc[m, "p"], method="holm")[1]
+    out["min_detectable_rho"] = out["n"].map(min_detectable_rho)  # 80% power, two-sided 0.05, unadjusted
     return out
+
+
+def min_detectable_rho(n: int, alpha: float = 0.05, power: float = 0.80) -> float:
+    """Smallest |rho| a two-sided test at `alpha` detects with probability `power` (Fisher z,
+    Bonett-Wright SE for Spearman, solved by fixed-point iteration)."""
+    q = stats.norm.ppf(1 - alpha / 2) + stats.norm.ppf(power)
+    rho = np.tanh(q / np.sqrt(n - 3))
+    for _ in range(20):
+        rho = np.tanh(q * np.sqrt((1 + rho**2 / 2) / (n - 3)))
+    return float(rho)

@@ -133,3 +133,9 @@ def test_histogram_bins_cover_every_company():
     b = figures.binned(s)
     assert b["companies"].sum() == 6
     assert b.set_index("bin").loc["2–3", "companies"] == 2 and b.iloc[-1]["bin"] == "256+"
+
+
+def test_min_detectable_rho():
+    # Pearson/Fisher approximation: tanh((1.96 + 0.84) / sqrt(n - 3)); Spearman SE adds a little
+    assert returns.min_detectable_rho(357) == pytest.approx(0.149, abs=0.002)
+    assert returns.min_detectable_rho(54) > returns.min_detectable_rho(357)

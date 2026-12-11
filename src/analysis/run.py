@@ -170,7 +170,9 @@ def tables_md(r: dict) -> str:
         "",
         rob_wide.to_markdown(),
         "",
-        "Does each finding survive? (same direction in every specification and 95% CI excluding 1 in every one)",
+        "Does each finding survive? (same direction in every specification and 95% CI excluding 1 in every one). "
+        "A sector term is tracked only when it is Holm-significant in the main model; such terms are exploratory: "
+        "they depend on the reference sector and are one of 10 sector comparisons.",
         "",
         r["survival"].assign(main_irr=lambda t: t["main_irr"].round(2)).to_markdown(index=False),
         "",
@@ -181,7 +183,12 @@ def tables_md(r: dict) -> str:
         "Spearman correlation between detected issues and 1-year total price return to the scan date "
         "(Fisher-z CI with the Bonett–Wright SE; Holm across sectors).",
         "",
-        ret[["group", "n", "rho [95% CI]", "p", "p_holm"]].to_markdown(index=False),
+        f"Power: with n = {int(r['returns'].iloc[0]['n'])}, the smallest correlation detectable with 80% power "
+        f"(two-sided alpha 0.05) is |rho| = {r['returns'].iloc[0]['min_detectable_rho']:.2f}; per sector it is shown "
+        "in the last column (before Holm adjustment, which raises it further).",
+        "",
+        ret.assign(min_detectable_rho=lambda t: t["min_detectable_rho"].round(2))[
+            ["group", "n", "rho [95% CI]", "p", "p_holm", "min_detectable_rho"]].to_markdown(index=False),
         "",
         "## Figure data",
         "",
