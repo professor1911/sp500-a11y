@@ -51,6 +51,25 @@ classes dropped). Every number below comes from `src/analysis/run.py`. All table
    measured after the returns (look-ahead bias). This snapshot is the baseline for forward tests.* No
    trading strategy or "alpha" is implied.
 
+## Robustness: findings 2–4 without the most common rule
+
+`label-content-name-mismatch` (WCAG 2.5.3) flags 41% of companies. Its check compares the accessible
+name with the visible label using visual thresholds, so these are the findings without its issues
+(all rated serious):
+
+| Finding | All rules | Without `label-content-name-mismatch` |
+|:--|:--|:--|
+| 2. Median detected issues (IQR) | 4 (1–11) | 3 (0–9) |
+| 2. Companies with zero detected issues | 72 of 358 (20.1%) | 111 of 358 (31.0%) |
+| 3. ≥1 serious/critical issue, scanned (95% CI) | 79.6% (75.1–83.5%) | 68.4% (63.4–73.0%) |
+| 3. ≥1 serious/critical issue, all 500: bounds | 57.0–85.4% | 49.0–77.4% |
+| 4. Top rules by companies affected | name/label mismatch 41%, colour contrast 30%, link name 23%, image alt 17%, target size 15% | colour contrast 30%, link name 23%, image alt 17%, target size 15%, button name 11% |
+
+**Does the headline survive? Partly.** Most scanned companies still have a serious or critical issue (68%,
+not 80%), and the other common rules keep their order. But nearly one in three pages, rather than one in
+five, shows no detected issue, and across all 500 companies the lower bound drops below half (49%). Both
+versions are in [analysis-2026-12-tables.md](analysis-2026-12-tables.md), including the full top 10.
+
 ## Figures
 
 ![Bar chart of companies by number of detected issues, in bins that double in width.](figures/2026-12-issues-distribution.png)

@@ -121,6 +121,30 @@ Median issues, unweighted and weighted:
 
 Observed among scanned: 285 of 358 = 79.6% (Wilson 95% CI 75.1%–83.5%). Across all 500 companies, with 142 unmeasured: lower bound 57.0% (all unmeasured have none), upper bound 85.4% (all have one).
 
+### Findings 2–4 without `label-content-name-mismatch`
+
+The rule's issues are subtracted per company (all its issues are rated serious), then the summary, the share with at least one serious or critical issue, the bounds and the top 10 are recomputed.
+
+|                                       | all rules           | without label-content-name-mismatch   |
+|:--------------------------------------|:--------------------|:--------------------------------------|
+| median issues (IQR)                   | 4 (1–11)            | 3 (0–9)                               |
+| zero detected issues                  | 72 (20.1%)          | 111 (31.0%)                           |
+| ≥1 serious/critical, scanned (95% CI) | 79.6% (75.1%–83.5%) | 68.4% (63.4%–73.0%)                   |
+| ≥1 serious/critical, all 500: bounds  | 57.0% – 85.4%       | 49.0% – 77.4%                         |
+
+|    | all rules                         | without label-content-name-mismatch   |
+|---:|:----------------------------------|:--------------------------------------|
+|  1 | label-content-name-mismatch (41%) | color-contrast (30%)                  |
+|  2 | color-contrast (30%)              | link-name (23%)                       |
+|  3 | link-name (23%)                   | image-alt (17%)                       |
+|  4 | image-alt (17%)                   | target-size (15%)                     |
+|  5 | target-size (15%)                 | button-name (11%)                     |
+|  6 | button-name (11%)                 | aria-required-children (8%)           |
+|  7 | aria-required-children (8%)       | nested-interactive (8%)               |
+|  8 | nested-interactive (8%)           | list (7%)                             |
+|  9 | list (7%)                         | meta-viewport (5%)                    |
+| 10 | meta-viewport (5%)                | aria-valid-attr-value (4%)            |
+
 ## 3. Negative binomial model of issues
 
 NB2, maximum likelihood, HC1 standard errors; n = 347 (scanned companies with a measured consent dialog); dispersion alpha = 1.66. Incidence rate ratios; sector reference Industrials; Holm across the 10 sector terms.

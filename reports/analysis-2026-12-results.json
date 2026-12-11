@@ -575,6 +575,80 @@
   "lower": 0.57,
   "upper": 0.854
  },
+ "rule_sensitivity": [
+  {
+   "index": "median issues (IQR)",
+   "all rules": "4 (1\u201311)",
+   "without label-content-name-mismatch": "3 (0\u20139)"
+  },
+  {
+   "index": "zero detected issues",
+   "all rules": "72 (20.1%)",
+   "without label-content-name-mismatch": "111 (31.0%)"
+  },
+  {
+   "index": "\u22651 serious/critical, scanned (95% CI)",
+   "all rules": "79.6% (75.1%\u201383.5%)",
+   "without label-content-name-mismatch": "68.4% (63.4%\u201373.0%)"
+  },
+  {
+   "index": "\u22651 serious/critical, all 500: bounds",
+   "all rules": "57.0% \u2013 85.4%",
+   "without label-content-name-mismatch": "49.0% \u2013 77.4%"
+  }
+ ],
+ "rule_sensitivity_top": [
+  {
+   "index": 1,
+   "all rules": "label-content-name-mismatch (41%)",
+   "without label-content-name-mismatch": "color-contrast (30%)"
+  },
+  {
+   "index": 2,
+   "all rules": "color-contrast (30%)",
+   "without label-content-name-mismatch": "link-name (23%)"
+  },
+  {
+   "index": 3,
+   "all rules": "link-name (23%)",
+   "without label-content-name-mismatch": "image-alt (17%)"
+  },
+  {
+   "index": 4,
+   "all rules": "image-alt (17%)",
+   "without label-content-name-mismatch": "target-size (15%)"
+  },
+  {
+   "index": 5,
+   "all rules": "target-size (15%)",
+   "without label-content-name-mismatch": "button-name (11%)"
+  },
+  {
+   "index": 6,
+   "all rules": "button-name (11%)",
+   "without label-content-name-mismatch": "aria-required-children (8%)"
+  },
+  {
+   "index": 7,
+   "all rules": "aria-required-children (8%)",
+   "without label-content-name-mismatch": "nested-interactive (8%)"
+  },
+  {
+   "index": 8,
+   "all rules": "nested-interactive (8%)",
+   "without label-content-name-mismatch": "list (7%)"
+  },
+  {
+   "index": 9,
+   "all rules": "list (7%)",
+   "without label-content-name-mismatch": "meta-viewport (5%)"
+  },
+  {
+   "index": 10,
+   "all rules": "meta-viewport (5%)",
+   "without label-content-name-mismatch": "aria-valid-attr-value (4%)"
+  }
+ ],
  "nb_main": [
   {
    "index": "sector: Communication Services",
