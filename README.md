@@ -7,7 +7,8 @@ alternative data, one dated snapshot at a time.
 
 Do automatically detectable accessibility issues on S&P 500 home pages differ
 across sectors, firm size and recent stock performance, and how do they change
-over time? This repository builds the dataset. The analysis is separate.
+over time? This repository builds the dataset and analyses each snapshot
+(first: [reports/analysis-2026-12.md](reports/analysis-2026-12.md)).
 
 ## Disclosure
 
@@ -28,6 +29,9 @@ unchanged (version pinned below), with its default WCAG A/AA rules.
 | `data/processed/snapshot-<month>.csv` | **the dataset**: one row per ticker, issue counts only | a11ymend reports | scan date |
 | `data/processed/attempts-<month>.csv` | one row per ticker and attempt (both attempts kept) | a11ymend reports | both days |
 | `reports/quality-<month>.md` | data quality report | | |
+| `data/processed/rules-<month>.csv` | issues per scanned ticker and axe rule, every rule (long format; counts, impact, WCAG criteria only) | a11ymend reports | scan date |
+| `reports/analysis-<month>.md` | one-page analysis summary (findings, choices, limitations) | | |
+| `reports/analysis-<month>-tables.md`, `-results.json`, `figures/` | every table and figure behind the summary | | |
 | `data/raw/<month>/` | gzipped raw a11ymend JSON reports and page probes. **Not in git** (see Raw data) | | |
 
 Snapshot folders are named by month. A re-scan next month adds new folders.
@@ -175,6 +179,9 @@ uv run python src/scan.py      --date $D --attempt 2   # retries every page that
 #   uv run python src/consent_probe.py --date 2026-12-10 --pass 2   # pages whose load failed
 uv run python src/flatten.py   --date $D
 uv run python src/quality.py   --date $D
+uv run python src/rules.py     --date $D   # per-rule long file
+uv run python src/analysis/run.py --date $D   # tables, results JSON, figures (seeded)
+# notebook: cd notebooks && uv run jupyter nbconvert --to notebook --execute --inplace analysis-2026-12.ipynb
 
 uv run pytest
 ```
