@@ -31,17 +31,23 @@ classes dropped). Every number below comes from `src/analysis/run.py`. All table
    explains about 2% of the rank variation (eta²_H = 0.016). No sector differs from the rest after Holm
    correction. Reweighting the scanned companies to the index's size and sector mix leaves the overall
    median at 4 and moves two sector medians by half an issue.
-6. **One modelled difference holds up: Financials home pages have about half the detected issues of
-   Industrials.** In a negative binomial model with size, sector and consent dialogs (n = 347), the
-   incidence rate ratio is 0.54 (0.35–0.82; Holm-adjusted p = 0.04). It stays between 0.50 and 0.62,
-   with every CI below 1, in all four robustness checks: no pages with a dialog covering the first
-   screen, no outliers, IPW weighting, and extra page-size and redirect controls. Size (1.05 per doubling,
-   0.96–1.15), having a consent dialog (1.29, 0.96–1.74) and a dialog covering the screen (0.79,
-   0.54–1.17) have no clear association in any specification. *Choice:* the comparison is with
-   Industrials, the largest sector. Compared with all other sectors pooled, Financials is not
-   significantly different (Mann–Whitney, Holm-adjusted p = 0.57).
+6. **Neither company size nor consent dialogs go with more or fewer detected issues.** In a negative
+   binomial model of issues on size, sector and consent dialogs (n = 347), the incidence rate ratios are
+   1.05 per doubling of market cap (0.96–1.15), 1.29 for a consent dialog (0.96–1.74), and 0.79 for a
+   dialog covering the first screen (0.54–1.17). None of their CIs excludes 1, in the main model or in
+   any of the four robustness checks: no pages with a covering dialog, no outliers, IPW weighting, and
+   extra page-size and redirect controls.
+
+   *Exploratory, not a finding:* one sector term, Financials compared with Industrials, is below the Holm
+   threshold (rate ratio 0.54, 0.35–0.82, Holm-adjusted p = 0.04) and keeps its direction in all checks.
+   Treat it as a lead for the next snapshot, not a result. It depends on the reference category (the
+   largest sector), it is one of 10 sector comparisons, and Financials is not significantly different
+   from all other sectors pooled (Mann–Whitney, Holm-adjusted p = 0.57).
 7. **Detected issues and past returns are unrelated in this snapshot.** Spearman rho = 0.04 (−0.06 to
-   0.15, n = 357), and no sector shows a correlation after Holm correction. *Not a backtest. Issues were
+   0.15, n = 357: 358 scanned companies, one without a 1-year return), and no sector shows a correlation
+   after Holm correction. With n = 357 the test has 80% power (two-sided, alpha 0.05) only for
+   correlations of |rho| ≥ 0.15. Weaker associations can't be ruled out, and within single sectors
+   (13–61 companies) only correlations of 0.36–0.76 would be reliably detected. *Not a backtest. Issues were
    measured after the returns (look-ahead bias). This snapshot is the baseline for forward tests.* No
    trading strategy or "alpha" is implied.
 
@@ -71,8 +77,8 @@ smallest fifths and 66–71% in the three largest.
 
 ## Choices that affect results
 
-- **Reference sector.** Industrials is the reference in both models, so finding 6 depends on it (see
-  finding 6).
+- **Reference sector.** Industrials is the reference in both models. Sector coefficients are comparisons
+  with it, which is why the Financials term in finding 6 is reported as exploratory only.
 - **Market cap** enters as log2, so effects are per doubling.
 - **Standard errors** are HC1 throughout.
 - **Missing consent data.** Pages without a consent measurement (11 companies) are left out of the models.
@@ -85,6 +91,11 @@ smallest fifths and 66–71% in the three largest.
 - **Changes from `docs/analysis-plan.md`.** 1-year return is not a model control, because returns are
   descriptive only here. Page size and cross-domain redirects appear as robustness check (d), not in the
   main model.
+- **No experimental rules.** None of the 37 rules in the results is tagged `experimental` in axe-core
+  4.14.1, including `label-content-name-mismatch` (tagged `wcag21a`, `wcag253`; checked against the
+  locked `scanner/node_modules/axe-core`). a11ymend selects rules by WCAG tag, and axe skips experimental
+  rules unless that tag is requested, so none of the six experimental rules in this version could
+  appear. Findings 2–4 therefore need no experimental-rule sensitivity version.
 - **Top rules** come from the new `data/processed/rules-2026-12.csv`. The snapshot CSV has columns only
   for a fixed list of rules, which leaves out the most common one.
 

@@ -153,7 +153,7 @@ NB2, maximum likelihood, HC1 standard errors; n = 347 (scanned companies with a 
 | (c) IPW-weighted                           | 347 | 1.27 [0.94, 1.73]        | 0.80 [0.54, 1.19]            | 1.05 [0.96, 1.15]           | 0.53 [0.34, 0.81]    |
 | (d) + page elements, cross-domain redirect | 347 | 1.25 [0.93, 1.67]        | 0.77 [0.52, 1.15]            | 0.99 [0.92, 1.07]           | 0.62 [0.41, 0.93]    |
 
-Does each finding survive? (same direction in every specification and 95% CI excluding 1 in every one)
+Does each finding survive? (same direction in every specification and 95% CI excluding 1 in every one). A sector term is tracked only when it is Holm-significant in the main model; such terms are exploratory: they depend on the reference sector and are one of 10 sector comparisons.
 
 | term                       |   main_irr | main_excludes_1   | same_direction_all   | excludes_1_in   | survives   |
 |:---------------------------|-----------:|:------------------|:---------------------|:----------------|:-----------|
@@ -168,20 +168,22 @@ Does each finding survive? (same direction in every specification and 95% CI exc
 
 Spearman correlation between detected issues and 1-year total price return to the scan date (Fisher-z CI with the Bonett–Wright SE; Holm across sectors).
 
-| group                  |   n | rho [95% CI]        |     p |   p_holm |
-|:-----------------------|----:|:--------------------|------:|---------:|
-| All sectors            | 357 | 0.04 [-0.06, 0.15]  | 0.429 |          |
-| Communication Services |  13 | -0.18 [-0.67, 0.41] | 0.553 |        1 |
-| Consumer Discretionary |  24 | 0.09 [-0.32, 0.48]  | 0.67  |        1 |
-| Consumer Staples       |  26 | 0.11 [-0.29, 0.48]  | 0.597 |        1 |
-| Energy                 |  17 | 0.09 [-0.41, 0.55]  | 0.735 |        1 |
-| Financials             |  54 | -0.19 [-0.44, 0.08] | 0.167 |        1 |
-| Health Care            |  43 | 0.18 [-0.13, 0.46]  | 0.239 |        1 |
-| Industrials            |  61 | -0.05 [-0.30, 0.20] | 0.697 |        1 |
-| Information Technology |  53 | 0.03 [-0.24, 0.30]  | 0.839 |        1 |
-| Materials              |  19 | -0.25 [-0.64, 0.24] | 0.304 |        1 |
-| Real Estate            |  23 | 0.28 [-0.16, 0.62]  | 0.201 |        1 |
-| Utilities              |  24 | -0.26 [-0.60, 0.17] | 0.222 |        1 |
+Power: with n = 357, the smallest correlation detectable with 80% power (two-sided alpha 0.05) is |rho| = 0.15; per sector it is shown in the last column (before Holm adjustment, which raises it further).
+
+| group                  |   n | rho [95% CI]        |     p |   p_holm |   min_detectable_rho |
+|:-----------------------|----:|:--------------------|------:|---------:|---------------------:|
+| All sectors            | 357 | 0.04 [-0.06, 0.15]  | 0.429 |          |                 0.15 |
+| Communication Services |  13 | -0.18 [-0.67, 0.41] | 0.553 |        1 |                 0.76 |
+| Consumer Discretionary |  24 | 0.09 [-0.32, 0.48]  | 0.67  |        1 |                 0.58 |
+| Consumer Staples       |  26 | 0.11 [-0.29, 0.48]  | 0.597 |        1 |                 0.56 |
+| Energy                 |  17 | 0.09 [-0.41, 0.55]  | 0.735 |        1 |                 0.68 |
+| Financials             |  54 | -0.19 [-0.44, 0.08] | 0.167 |        1 |                 0.39 |
+| Health Care            |  43 | 0.18 [-0.13, 0.46]  | 0.239 |        1 |                 0.43 |
+| Industrials            |  61 | -0.05 [-0.30, 0.20] | 0.697 |        1 |                 0.36 |
+| Information Technology |  53 | 0.03 [-0.24, 0.30]  | 0.839 |        1 |                 0.39 |
+| Materials              |  19 | -0.25 [-0.64, 0.24] | 0.304 |        1 |                 0.65 |
+| Real Estate            |  23 | 0.28 [-0.16, 0.62]  | 0.201 |        1 |                 0.59 |
+| Utilities              |  24 | -0.26 [-0.60, 0.17] | 0.222 |        1 |                 0.58 |
 
 ## Figure data
 
