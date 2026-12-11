@@ -3,6 +3,30 @@
 Automated accessibility checks of S&P 500 company home pages, collected as
 alternative data, one dated snapshot at a time.
 
+## Key findings (snapshot 2026-12)
+
+Automated WCAG A/AA checks (axe-core, via [a11ymend](https://github.com/professor1911/a11ymend)) of each
+company's home page on 2026-12-10. Unit: the company. Details, uncertainty and limitations:
+[reports/analysis-2026-12.md](reports/analysis-2026-12.md).
+
+- **Coverage:** 358 of 500 home pages were measured. 28% could not be, and they are not a random subset:
+  coverage runs from 50% (Consumer Discretionary) to 82% (Consumer Staples).
+- **Typical page:** median 4 detected issues (IQR 1–11). 20% of scanned companies (72 of 358) have none.
+- **Serious or critical issues:** at least one on 80% (95% CI 75–84%) of measured companies. Across all 500
+  the share lies between 57% and 85%, depending on the unmeasured companies.
+- **Most common rules:** accessible name doesn't match the visible label 41% of companies, colour contrast
+  30%, links without a name 23%, images without alt text 17%, small touch targets 15%.
+- **Robustness to the most common rule:** without `label-content-name-mismatch`, the median is 3, 31% of
+  scanned companies have no detected issue, and 68% (63–73%) have a serious or critical issue (bounds over
+  all 500: 49–77%). The headline holds only partly.
+- **Sectors, size, consent dialogs:** sectors differ little (Kruskal–Wallis p = 0.11, eta²_H = 0.016).
+  Neither market cap nor consent dialogs show a clear association with issue counts.
+- **Returns:** no relationship with the past year's return (Spearman rho = 0.04, 95% CI −0.06 to 0.15).
+  This is not a backtest: issues were measured after the returns. This snapshot is the baseline for forward tests.
+
+Detected issues are indicators, not findings of non-compliance. Results are reported by sector and in
+aggregate only.
+
 ## Question
 
 Do automatically detectable accessibility issues on S&P 500 home pages differ
