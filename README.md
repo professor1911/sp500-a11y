@@ -58,7 +58,12 @@ Scripts never overwrite an existing output.
   `rules_violated`, `needs_review` (axe "incomplete" results that need a person to check).
   An issue is one element failing one rule.
 - Quality flags: `duplicate_url`, `share_class_duplicate`, `suspect_reason`,
-  `consent_banner_visible`, `probe_element_count`, `robots_status`.
+  `consent_banner_visible` (a known consent-tool selector is visible), `probe_element_count`, `robots_status`.
+- Consent dialogs (only for `status = scanned`): `consent_dialog_present` (a visible dialog,
+  `aria-modal` element, `<dialog open>` or fixed/sticky layer whose text mentions "cookie" or
+  "consent", including inside shadow DOM), `consent_dialog_viewport_share` (share of an 8×5 grid of
+  points on the first 1280×800 screen where the topmost element is that dialog or a full-screen
+  backdrop shown with it), `consent_dialog_covers_viewport` (share ≥ 0.5), and `consent_probe_at`.
 - Conditions: `scan_date` (snapshot date), `scan_started_at`, `scan_finished_at` (per site and
   attempt, UTC), `duration_ms`, `a11ymend_version`, `axe_version`, `playwright_version`,
   `chromium_version`, `node_version`, `rule_tags`, `user_agent`, `viewport`.
@@ -113,8 +118,10 @@ Scripts never overwrite an existing output.
    is visible. A page is marked `suspect_blocked` instead of `scanned` when its
    title, or the body of a short page, matches a bot-challenge phrase ("Just a
    moment", "Access Denied", "Attention Required", "verify you are human" and
-   similar), or when it has fewer than 30 elements. Its issue counts are left
-   blank.
+   similar), when it has fewer than 30 elements, or when it shows fewer than 100
+   characters of visible text when loading finishes (`empty_render`: the content had not
+   rendered yet, and axe skips hidden content, so the page would look issue-free). Its
+   issue counts are left blank.
 9. **Joining back to tickers.** a11ymend's v2 report keeps the input URL in
    `pages[].url` and adds `pages[].finalUrl` only after a redirect. Rows join on
    the input URL through `data/scan/<month>/targets.csv`. The flatten step stops
@@ -123,6 +130,28 @@ Scripts never overwrite an existing output.
    that failed in attempt 1.
    Share-class tickers share one URL, so that URL is scanned once and both
    tickers get the result.
+
+## Snapshot revisions
+
+- **2026-12, rebuilt 2026-12-10.** After a screenshot check of zero-issue pages, two rules were
+  added and the dataset and quality report rebuilt from the same raw reports (scan settings
+  unchanged): the `empty_render` rule (scanned pages with under 100 characters of visible text
+  become `suspect_blocked`), and consent-dialog detection. The original probe of 2026-12 had no
+  dialog detection, so every scanned page was loaded once more for it (`src/consent_probe.py`,
+  same User-Agent, viewport and pacing; times in `data/scan/2026-12/consent-probe.json` and per
+  row in `consent_probe_at`). Pages whose load failed in that pass (a cluster of timeouts and DNS
+  errors between 23:00 and 23:35 IST, pointing to the local connection) were loaded once more
+  with the same settings (`--pass 2`); both passes are kept and a page's first successful load
+  is used. From 2026-01 the per-page probe records dialogs during the scan.
+
+## Next snapshot
+
+**Next snapshot: wait for visible content to settle before running axe.** a11ymend 0.2.0 runs
+axe when the page's `load` event fires, so pages that render their content later are measured
+nearly empty (caught as `empty_render`, but not measured). The plan is a settle option in
+a11ymend (for example `--settle`) and to switch to it from snapshot 2026-01. The change will be
+recorded here, in the pinned versions and in each row's `a11ymend_version`, because counts before
+and after it are not directly comparable.
 
 ## Reproduce
 
@@ -141,6 +170,9 @@ uv run python src/market.py    --date $D
 uv run python src/scan.py      --date $D               # attempt 1, same day as market.py
 # at least 2 hours after attempt 1 finished:
 uv run python src/scan.py      --date $D --attempt 2   # retries every page that failed, once
+# snapshot 2026-12 only (dialog detection came after its scan); later snapshots skip this:
+#   uv run python src/consent_probe.py --date 2026-12-10            # needs a first flatten.py run
+#   uv run python src/consent_probe.py --date 2026-12-10 --pass 2   # pages whose load failed
 uv run python src/flatten.py   --date $D
 uv run python src/quality.py   --date $D
 
