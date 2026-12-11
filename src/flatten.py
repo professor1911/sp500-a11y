@@ -23,7 +23,7 @@ import pandas as pd
 
 from common import DATA, date_arg, month_of, read_csv, write_csv_once
 
-# Rules reported as their own columns. Fixed list, so monthly snapshots keep the same columns.
+# Rules reported as their own columns. Fixed list, so runs on different dates keep the same columns.
 TOP_RULES = [
     "image-alt", "color-contrast", "link-name", "label", "button-name", "html-has-lang",
     "html-lang-valid", "document-title", "frame-title", "list", "listitem", "aria-hidden-focus",

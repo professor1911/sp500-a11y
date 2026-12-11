@@ -8,7 +8,7 @@ Pass 1 loads every scanned page. Pass 2 (--pass 2) loads once more, with the sam
 only the pages whose pass-1 load failed; both passes are kept and a page's first successful
 load is used.
 
-Snapshots from 2026-01 on get these facts from the per-page probe during the scan; this
+Later runs get these facts from the per-page probe during the scan; this
 script exists for 2026-12, and its run times are recorded because these are later page loads.
 
 Outputs:
